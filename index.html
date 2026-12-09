@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>أكاديمية يوسف للموسيقى والأورج | كورس الـ 20 درساً من الصفر إلى الاحتراف</title>
+  
+  <!-- Favicon / Website Tab Icon (أيقونة الموقع في تبويب المتصفح) -->
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" href="logo.png">
+  
+  <!-- Google Fonts: Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Canvas Confetti CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+  <!-- Tailwind CSS CDN with Modern Musical Color Palette -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            night: {
+              950: '#06070E',
+              900: '#090A14', // Main Background
+              800: '#121426', // Cards / Panels
+              700: '#191C36', // Elevated sub-panels
+              600: '#252A4A', // Subtle borders
+            },
+            magenta: {
+              300: '#FFA0B8',
+              400: '#FF5C85',
+              500: '#FF3366', // Primary Accent
+              600: '#E61E52',
+            },
+            violet: {
+              400: '#8B5CF6',
+              500: '#7C3AED', // Vivid Violet
+              600: '#6D28D9',
+            },
+            amber: {
+              400: '#FFC72C',
+              500: '#FFB800', // Luminous Gold-Amber
+              600: '#D99B00',
+            },
+            mint: {
+              400: '#34D399',
+              500: '#10B981', // Emerald Mint
+              600: '#059669',
+            },
+            lavender: {
+              200: '#E0E7FF',
+              300: '#C7D2FE',
+              400: '#A5B4FC', // Soft Cool Lavender-Gray
+              500: '#818CF8',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-[#090A14] text-white font-cairo antialiased min-h-screen flex flex-col selection:bg-[#FF3366] selection:text-white">
+
+  <!-- ================= STICKY RTL NAVBAR & PERSONAL BRANDING ================= -->
+  <header class="sticky top-0 z-50 glass-panel border-b border-[#252A4A] transition-all duration-300 shadow-xl" id="main-header">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Logo & Academy Brand -->
+        <a href="#home" class="flex items-center gap-[10px] group cursor-pointer" onclick="app.navigate('home')" title="أكاديمية يوسف لتعليم الأورج والبيانو">
+          <div class="relative flex-shrink-0 flex items-center justify-center">
+            <img src="logo.png" 
+                 onerror="this.onerror=null; this.src='logo.svg';" 
+                 alt="شعار أكاديمية يوسف" 
+                 class="w-10 h-10 rounded-full object-cover object-center ring-2 ring-[#FF3366]/70 group-hover:ring-[#FFB800] shadow-lg shadow-[#FF3366]/25 transition-all duration-300 group-hover:scale-105 group-hover:shadow-[#FF3366]/50"
+                 style="width: 40px; height: 40px; min-width: 40px; min-height: 40px; border-radius: 50%; object-fit: cover;">
+            <span class="absolute inset-0 rounded-full ring-1 ring-white/20 pointer-events-none"></span>
+          </div>
+          <div class="flex flex-col justify-center">
+            <div class="flex items-center gap-2">
+              <span class="text-lg sm:text-xl md:text-2xl font-black tracking-tight text-white group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-[#A5B4FC] transition-colors leading-none">أكاديمية يوسف</span>
+              <span class="bg-[#FF3366]/15 text-[#FF3366] text-[10px] sm:text-xs font-bold px-2 py-0.5 rounded-full border border-[#FF3366]/30 shadow-sm">بيانو & أورج</span>
+            </div>
+            <p class="text-[10px] sm:text-[11px] text-[#A5B4FC] font-medium leading-tight mt-1">كورس الـ 20 درساً من الصفر إلى الاحتراف</p>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-1 xl:gap-2">
+          <button onclick="app.navigate('home')" id="nav-home" class="nav-link px-4 py-2 rounded-xl text-sm font-semibold transition-all text-[#A5B4FC] hover:text-white hover:bg-[#191C36]">
+            <i class="fa-solid fa-house ml-1.5 text-[#FF3366]"></i> الرئيسية
+          </button>
+          <button onclick="app.navigate('curriculum')" id="nav-curriculum" class="nav-link px-4 py-2 rounded-xl text-sm font-semibold transition-all text-[#A5B4FC] hover:text-white hover:bg-[#191C36]">
+            <i class="fa-solid fa-layer-group ml-1.5 text-[#7C3AED]"></i> منهج الـ 20 درس
+          </button>
+          <button onclick="app.navigate('classroom')" id="nav-classroom" class="nav-link px-4 py-2 rounded-xl text-sm font-semibold transition-all text-[#A5B4FC] hover:text-white hover:bg-[#191C36]">
+            <i class="fa-solid fa-chalkboard-user ml-1.5 text-[#FFB800]"></i> قاعة العزف
+          </button>
+          <button onclick="app.navigate('dashboard')" id="nav-dashboard" class="nav-link px-4 py-2 rounded-xl text-sm font-semibold transition-all text-[#A5B4FC] hover:text-white hover:bg-[#191C36]">
+            <i class="fa-solid fa-chart-line ml-1.5 text-[#10B981]"></i> لوحة الطالب
+          </button>
+          <button onclick="app.navigate('certificate')" id="nav-certificate" class="nav-link px-4 py-2 rounded-xl text-sm font-semibold transition-all text-[#A5B4FC] hover:text-white hover:bg-[#191C36]">
+            <i class="fa-solid fa-award ml-1.5 text-[#FFB800]"></i> الشهادة المعتمدة
+          </button>
+        </nav>
+
+        <!-- Personal Creator Badge, Progress & Actions -->
+        <div class="flex items-center gap-3">
+          
+          <!-- CREATOR BADGE: تصميم يوسف جميل -->
+          <div onclick="app.navigate('dashboard')" class="flex items-center gap-2.5 bg-gradient-to-r from-[#121426] via-[#191C36] to-[#252A4A] border border-[#FF3366]/40 hover:border-[#FF3366] pl-3.5 pr-1.5 py-1 rounded-full shadow-lg transition-all group cursor-pointer" title="الملف الشخصي للمصمم: يوسف جميل">
+            <div class="relative">
+              <img src="avatar.jpg" onerror="this.onerror=null; this.src='C:/Users/Z/.gemini/antigravity/brain/44b673b1-0afe-4951-a377-ac9ec0892cb3/.user_uploaded/media_1794995853554_80db019f.jpg';" 
+                   alt="يوسف جميل" 
+                   class="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover object-top ring-2 ring-[#FF3366] group-hover:ring-[#FFB800] shadow-md transition-all">
+              <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-[#10B981] border-2 border-[#121426]" title="أونلاين الآن"></span>
+            </div>
+            <div class="hidden sm:flex flex-col text-right">
+              <span class="text-[9px] text-[#FF3366] font-bold leading-tight flex items-center gap-1">
+                <i class="fa-solid fa-wand-magic-sparkles text-[8px] text-[#FFB800]"></i> مصمم المنصة
+              </span>
+              <span class="text-xs font-black text-white group-hover:text-[#FF3366] transition-colors leading-tight">
+                تصميم يوسف جميل
+              </span>
+            </div>
+          </div>
+
+          <!-- Metronome Toggle Button -->
+          <button onclick="app.openMetronomeModal()" id="nav-metronome-btn" class="w-10 h-10 rounded-xl bg-[#121426] hover:bg-[#191C36] text-[#A5B4FC] hover:text-[#FF3366] flex items-center justify-center transition border border-[#252A4A]" title="بندول الإيقاع التفاعلي (المترونوم)">
+            <i class="fa-solid fa-stopwatch text-sm"></i>
+          </button>
+
+          <!-- Audio Synthesizer Toggle -->
+          <button onclick="app.toggleSound()" id="sound-toggle-btn" class="w-10 h-10 rounded-xl bg-[#121426] hover:bg-[#191C36] text-[#A5B4FC] hover:text-[#FFB800] flex items-center justify-center transition border border-[#252A4A]" title="تشغيل / كتم أصوات البيانو">
+            <i class="fa-solid fa-volume-high text-sm" id="sound-toggle-icon"></i>
+          </button>
+
+          <!-- Instructor / Admin Quick Access -->
+          <button onclick="app.openAdminModal()" id="nav-admin-btn" class="w-10 h-10 rounded-xl bg-[#121426] hover:bg-[#191C36] text-[#A5B4FC] hover:text-[#FFB800] flex items-center justify-center transition border border-[#252A4A]" title="لوحة الإدارة والتحكم للمدرب">
+            <i class="fa-solid fa-user-gear text-sm"></i>
+          </button>
+
+          <!-- 20-Lesson Mini Progress Indicator -->
+          <div class="hidden md:flex items-center gap-2 bg-[#121426] border border-[#252A4A] px-3 py-1.5 rounded-xl cursor-pointer" onclick="app.navigate('dashboard')" title="إنجاز الدروس">
+            <div>
+              <div class="flex items-center justify-between text-[10px] text-[#A5B4FC] mb-0.5">
+                <span>الإنجاز</span>
+                <span class="text-[#FFB800] font-bold font-mono" id="nav-progress-badge">2/20</span>
+              </div>
+              <div class="w-16 bg-[#191C36] h-1.5 rounded-full overflow-hidden">
+                <div id="nav-progress-fill" class="bg-gradient-to-r from-[#FF3366] via-[#7C3AED] to-[#FFB800] h-full rounded-full transition-all duration-300" style="width: 10%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Activation Code Button -->
+          <button onclick="app.openActivationModal()" class="hidden sm:flex items-center gap-2 bg-gradient-to-r from-[#FF3366] to-[#7C3AED] hover:from-[#FF4D7D] hover:to-[#8B5CF6] text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-bold shadow-lg shadow-[#FF3366]/25 transition active:scale-95">
+            <i class="fa-solid fa-key"></i>
+            <span>تفعيل كود</span>
+          </button>
+
+          <!-- Mobile Hamburger -->
+          <button onclick="app.toggleMobileMenu()" class="lg:hidden w-10 h-10 rounded-xl bg-[#121426] text-[#A5B4FC] hover:text-white flex items-center justify-center border border-[#252A4A]">
+            <i class="fa-solid fa-bars text-lg" id="mobile-menu-icon"></i>
+          </button>
+
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-[#252A4A] bg-[#090A14]/98 backdrop-blur-2xl px-4 pt-3 pb-6 space-y-2">
+      <!-- Mobile Creator Card -->
+      <div onclick="app.navigate('dashboard')" class="flex items-center gap-3 p-3 mb-2 rounded-2xl bg-[#121426] border border-[#FF3366]/35 cursor-pointer">
+        <img src="avatar.jpg" onerror="this.onerror=null; this.src='C:/Users/Z/.gemini/antigravity/brain/44b673b1-0afe-4951-a377-ac9ec0892cb3/.user_uploaded/media_1794995853554_80db019f.jpg';" 
+             alt="يوسف جميل" 
+             class="w-11 h-11 rounded-full object-cover object-top ring-2 ring-[#FF3366] shadow-md">
+        <div>
+          <div class="text-[10px] text-[#FF3366] font-bold">مصمم المنصة والمطور</div>
+          <div class="text-sm font-black text-white">تصميم يوسف جميل</div>
+        </div>
+      </div>
+
+      <button onclick="app.navigate('home')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-[#A5B4FC] hover:text-white hover:bg-[#121426] font-semibold text-sm">
+        <i class="fa-solid fa-house text-[#FF3366] w-5"></i> الرئيسية
+      </button>
+      <button onclick="app.navigate('curriculum')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-[#A5B4FC] hover:text-white hover:bg-[#121426] font-semibold text-sm">
+        <i class="fa-solid fa-layer-group text-[#7C3AED] w-5"></i> منهج الـ 20 درس
+      </button>
+      <button onclick="app.navigate('classroom')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-[#A5B4FC] hover:text-white hover:bg-[#121426] font-semibold text-sm">
+        <i class="fa-solid fa-chalkboard-user text-[#FFB800] w-5"></i> قاعة العزف التفاعلية
+      </button>
+      <button onclick="app.navigate('dashboard')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-[#A5B4FC] hover:text-white hover:bg-[#121426] font-semibold text-sm">
+        <i class="fa-solid fa-chart-line text-[#10B981] w-5"></i> لوحة الطالب والإنجاز
+      </button>
+      <button onclick="app.navigate('certificate')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-[#A5B4FC] hover:text-white hover:bg-[#121426] font-semibold text-sm">
+        <i class="fa-solid fa-award text-[#FFB800] w-5"></i> شهادة التخرج المعتمدة
+      </button>
+      <button onclick="app.openMetronomeModal()" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-[#A5B4FC] hover:text-white hover:bg-[#121426] font-semibold text-sm">
+        <i class="fa-solid fa-stopwatch text-[#FF3366] w-5"></i> بندول الإيقاع (المترونوم ⏱️)
+      </button>
+      <button onclick="app.openAdminModal()" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-[#A5B4FC] hover:text-white hover:bg-[#121426] font-semibold text-sm">
+        <i class="fa-solid fa-user-gear text-[#FFB800] w-5"></i> لوحة الإدارة والتحكم للمدرب ⚙️
+      </button>
+      <div class="pt-2">
+        <button onclick="app.openActivationModal()" class="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-[#FF3366] to-[#7C3AED] text-white py-3 rounded-xl font-bold shadow-lg shadow-[#FF3366]/30">
+          <i class="fa-solid fa-key"></i> تفعيل كود الكورس الكامل
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MAIN VIEWPORT CONTAINER ================= -->
+  <main class="flex-1 relative overflow-hidden" id="app-viewport">
+    
+    <!-- Ambient Radial Glows -->
+    <div class="hero-glow-musical-1"></div>
+    <div class="hero-glow-musical-2"></div>
+
+    <!-- ================= VIEW 1: HOME & HERO ================= -->
+    <section id="view-home" class="view-panel transition-opacity duration-300">
+      
+      <!-- VIP Code Banner -->
+      <div class="bg-gradient-to-r from-[#200A18] via-[#121426] to-[#1A0E30] border-b border-[#FF3366]/20 py-2.5 px-4 text-center">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm">
+          <span class="bg-[#FF3366] text-white font-black px-2.5 py-0.5 rounded-full text-xs">كود تفعيل مجاني</span>
+          <span class="text-[#A5B4FC]">استخدم كود الأكاديمية الرسمي لفتح الـ 20 درساً فوراً:</span>
+          <button onclick="app.fillActivationCode('YOUSSEF2026'); app.openActivationModal();" class="inline-flex items-center gap-1.5 bg-[#121426] hover:bg-[#191C36] text-[#FFB800] font-mono font-bold px-3 py-1 rounded-lg border border-[#FFB800]/35 transition hover:border-[#FFB800]" title="اضغط لتطبيق الكود">
+            <span>YOUSSEF2026</span>
+            <i class="fa-solid fa-key text-xs"></i>
+          </button>
+          <span class="text-[#10B981] font-bold">لفتح كافة الدروس والشهادة مجاناً!</span>
+        </div>
+      </div>
+
+      <!-- Hero Section -->
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-20 lg:pt-16 lg:pb-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          <div class="lg:col-span-7 space-y-6 text-center lg:text-right">
+            
+            <!-- STYLISH CREATOR BADGE -->
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3">
+              <div class="inline-flex items-center gap-3 bg-[#121426]/90 backdrop-blur-xl border border-[#FF3366]/40 hover:border-[#FF3366] p-1.5 pr-2 pl-4 rounded-full shadow-2xl shadow-[#FF3366]/10 transition-all hover:scale-105 group cursor-pointer" onclick="app.navigate('dashboard')" title="الملف الشخصي للمصمم: يوسف جميل">
+                <div class="relative">
+                  <img src="avatar.jpg" onerror="this.onerror=null; this.src='C:/Users/Z/.gemini/antigravity/brain/44b673b1-0afe-4951-a377-ac9ec0892cb3/.user_uploaded/media_1794995853554_80db019f.jpg';" 
+                       alt="يوسف جميل" 
+                       class="w-11 h-11 rounded-full object-cover object-top ring-2 ring-[#FF3366] shadow-md">
+                  <span class="absolute -top-1 -right-1 bg-gradient-to-r from-[#FF3366] to-[#7C3AED] text-white rounded-full w-4 h-4 flex items-center justify-center text-[8px] font-bold">
+                    <i class="fa-solid fa-code"></i>
+                  </span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-sm font-black text-white group-hover:text-[#FF3366] transition-colors">
+                    تصميم يوسف جميل
+                  </span>
+                  <span class="bg-gradient-to-r from-[#FF3366]/20 to-[#7C3AED]/20 text-[#FFB800] border border-[#FFB800]/30 text-[10px] font-bold px-2.5 py-0.5 rounded-full flex items-center gap-1">
+                    <i class="fa-solid fa-music text-[9px] text-[#FFB800]"></i> Academy Creator
+                  </span>
+                </div>
+              </div>
+
+              <div class="inline-flex items-center gap-2 bg-[#121426] border border-[#252A4A] px-4 py-2 rounded-full text-xs text-[#A5B4FC] font-bold">
+                <i class="fa-solid fa-check-circle text-[#10B981]"></i>
+                <span>كورس متكامل: بالضبط 20 درساً عملياً</span>
+              </div>
+            </div>
+
+            <!-- Main Punchline -->
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-white leading-tight">
+              تعلّم عزف الأورج والبيانو <span class="gradient-text-magenta-violet">من الصفر إلى الاحتراف</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-[#A5B4FC] leading-relaxed max-w-2xl mx-auto lg:mx-0">
+              منهج أكاديمي وتطبيقي مسبوك بعناية في <span class="text-[#FF3366] font-bold">20 درساً عملياً خطوة بخطوة</span>: من طريقة الجلوس وقراءة النغمات، حتى السلالم، الكوردات، المقامات الشرقية، وعزف المقطوعات الكاملة بكلتا اليدين.
+            </p>
+
+            <!-- Hero Action Buttons -->
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+              <button onclick="app.navigate('curriculum')" class="btn-primary-glow font-black px-8 py-3.5 rounded-xl transition hover:scale-105 active:scale-95 flex items-center gap-2 text-base">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>استكشف الـ 20 درساً</span>
+              </button>
+
+              <button onclick="app.openClassroom('lesson-1')" class="bg-[#121426] hover:bg-[#191C36] text-white border border-[#252A4A] hover:border-[#FF3366]/50 font-bold px-6 py-3.5 rounded-xl transition hover:scale-105 active:scale-95 flex items-center gap-2 text-base">
+                <i class="fa-solid fa-play text-[#FF3366]"></i>
+                <span>ابدأ الدرس الأول مجاناً</span>
+              </button>
+
+              <button onclick="app.navigate('certificate')" class="text-[#A5B4FC] hover:text-[#FFB800] font-semibold px-4 py-3.5 rounded-xl transition flex items-center gap-2 text-sm underline decoration-dotted">
+                <i class="fa-solid fa-award text-[#FFB800]"></i>
+                <span>معاينة شهادة التخرج</span>
+              </button>
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-[#252A4A]">
+              <div class="glass-panel p-3.5 rounded-2xl text-center">
+                <div class="text-2xl font-black text-[#FF3366]">20 درساً</div>
+                <div class="text-xs text-[#A5B4FC] font-medium mt-0.5">منهج متسلسل ومتكامل</div>
+              </div>
+              <div class="glass-panel p-3.5 rounded-2xl text-center">
+                <div class="text-2xl font-black text-[#7C3AED]">16+ ساعة</div>
+                <div class="text-xs text-[#A5B4FC] font-medium mt-0.5">شرح عملي وملازم نوتة</div>
+              </div>
+              <div class="glass-panel p-3.5 rounded-2xl text-center">
+                <div class="text-2xl font-black text-[#FFB800]">48+ كورد</div>
+                <div class="text-xs text-[#A5B4FC] font-medium mt-0.5">تطبيقات وسلالم كاملة</div>
+              </div>
+              <div class="glass-panel p-3.5 rounded-2xl text-center">
+                <div class="text-2xl font-black text-[#10B981]">شهادة معتمدة</div>
+                <div class="text-xs text-[#A5B4FC] font-medium mt-0.5">عند إتمام الـ 20 درساً</div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Hero Music Interactive Card -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="relative w-full max-w-md">
+              <div class="absolute -inset-1.5 bg-gradient-to-r from-[#FF3366] to-[#7C3AED] rounded-3xl blur-xl opacity-35 animate-pulse"></div>
+
+              <div class="relative glass-panel rounded-3xl p-6 border border-[#252A4A] shadow-2xl space-y-5">
+                
+                <div class="flex items-center gap-4">
+                  <div class="relative">
+                    <img src="avatar.jpg" onerror="this.onerror=null; this.src='C:/Users/Z/.gemini/antigravity/brain/44b673b1-0afe-4951-a377-ac9ec0892cb3/.user_uploaded/media_1794995853554_80db019f.jpg';" 
+                         alt="يوسف جميل" 
+                         class="w-20 h-20 rounded-2xl object-cover object-top border-2 border-[#FF3366] shadow-lg">
+                    <span class="absolute -bottom-1 -right-1 bg-[#10B981] text-white rounded-full p-1 text-[10px]" title="معتمد">
+                      <i class="fa-solid fa-check"></i>
+                    </span>
+                  </div>
+                  <div>
+                    <h3 class="text-xl font-black text-white">يوسف جميل</h3>
+                    <p class="text-xs text-[#FF3366] font-bold">مؤسس المنصة ومصمم المنهج</p>
+                    <div class="flex items-center gap-1 text-[#FFB800] text-xs mt-1">
+                      <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                      <span class="text-[#A5B4FC] text-[11px] mr-1">(تقييم 4.9 من الطلاب)</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="bg-[#090A14]/90 p-4 rounded-xl border border-[#252A4A] text-xs sm:text-sm text-[#CBD5E1] leading-relaxed">
+                  «أهلاً بكم في أكاديمية يوسف. صممت لكم هذا الكورس ليأخذ بيدكم في 20 درساً دقيقاً، بدون تعقيد، مع سبورة بيانو تفاعلية تمكنكم من رؤية وسماع أماكن الأصابع والكوردات مباشرة!»
+                </div>
+
+                <!-- Interactive Mini Keypad Preview -->
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between text-xs text-[#A5B4FC] font-bold">
+                    <span>جرب العزف الحي الآن (اضغط لسماع الصوت):</span>
+                    <span class="text-[#FFB800] text-[11px]">Web Audio API 🎹</span>
+                  </div>
+                  <div class="flex items-center justify-center gap-1.5 p-3 rounded-2xl bg-[#090A14] border border-[#252A4A]">
+                    <button onclick="app.onPianoKeyPress('C4')" class="px-3 py-4 rounded-lg bg-slate-200 hover:bg-white text-slate-950 font-bold text-xs shadow active:translate-y-0.5 transition">دو</button>
+                    <button onclick="app.onPianoKeyPress('D4')" class="px-3 py-4 rounded-lg bg-slate-200 hover:bg-white text-slate-950 font-bold text-xs shadow active:translate-y-0.5 transition">ري</button>
+                    <button onclick="app.onPianoKeyPress('E4')" class="px-3 py-4 rounded-lg bg-slate-200 hover:bg-white text-slate-950 font-bold text-xs shadow active:translate-y-0.5 transition">مي</button>
+                    <button onclick="app.onPianoKeyPress('F4')" class="px-3 py-4 rounded-lg bg-slate-200 hover:bg-white text-slate-950 font-bold text-xs shadow active:translate-y-0.5 transition">فا</button>
+                    <button onclick="app.onPianoKeyPress('G4')" class="px-3 py-4 rounded-lg bg-slate-200 hover:bg-white text-slate-950 font-bold text-xs shadow active:translate-y-0.5 transition">صول</button>
+                    <button onclick="app.onPianoKeyPress('A4')" class="px-3 py-4 rounded-lg bg-slate-200 hover:bg-white text-slate-950 font-bold text-xs shadow active:translate-y-0.5 transition">لا</button>
+                    <button onclick="app.onPianoKeyPress('B4')" class="px-3 py-4 rounded-lg bg-slate-200 hover:bg-white text-slate-950 font-bold text-xs shadow active:translate-y-0.5 transition">سي</button>
+                    <button onclick="app.onPianoKeyPress('C5')" class="px-3 py-4 rounded-lg bg-[#FF3366] hover:bg-[#FF5C85] text-white font-bold text-xs shadow active:translate-y-0.5 transition">دو 5</button>
+                  </div>
+                </div>
+
+                <button onclick="app.navigate('curriculum')" class="w-full bg-[#191C36] hover:bg-[#252A4A] text-[#FF3366] font-bold py-3 rounded-xl border border-[#252A4A] transition flex items-center justify-center gap-2 text-sm">
+                  <span>تصفح الـ 20 درساً بالتفصيل</span>
+                  <i class="fa-solid fa-arrow-left"></i>
+                </button>
+
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ================= VIEW 2: 20-LESSON CURRICULUM ================= -->
+    <section id="view-curriculum" class="view-panel hidden transition-opacity duration-300">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        
+        <!-- Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 border-b border-[#252A4A] pb-6">
+          <div>
+            <div class="flex items-center gap-2 text-[#FF3366] text-xs font-bold uppercase mb-1">
+              <i class="fa-solid fa-music"></i>
+              <span>المنهج الكامل المعتمد</span>
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-black text-white">منهج الأورج والبيانو (20 درساً متدرجاً)</h2>
+            <p class="text-sm text-[#A5B4FC] mt-1">رحلتك التدريبية المتكاملة من الصفر حتى عزف التراكات الكاملة واستحقاق شهادة التخرج.</p>
+          </div>
+
+          <button onclick="app.openActivationModal()" class="btn-primary-glow font-bold px-5 py-2.5 rounded-xl transition active:scale-95 text-sm self-start md:self-auto flex items-center gap-2">
+            <i class="fa-solid fa-key"></i>
+            <span>تفعيل الـ 20 درساً بكود VIP</span>
+          </button>
+        </div>
+
+        <!-- Filter Pills Bar -->
+        <div class="flex flex-wrap items-center gap-2 mb-8 bg-[#121426] p-3 rounded-2xl border border-[#252A4A]">
+          <button onclick="app.filterCurriculum('all')" data-filter="all" class="filter-pill-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-[#FF3366] to-[#7C3AED] text-white shadow-md transition">
+            كافة الدروس (20)
+          </button>
+          <button onclick="app.filterCurriculum('تأسيس')" data-filter="تأسيس" class="filter-pill-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#191C36] text-[#A5B4FC] hover:bg-[#252A4A] transition">
+            1. التأسيس والنوتة (1-5)
+          </button>
+          <button onclick="app.filterCurriculum('سلالم')" data-filter="سلالم" class="filter-pill-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#191C36] text-[#A5B4FC] hover:bg-[#252A4A] transition">
+            2. السلالم وتكنيك اليدين (6-10)
+          </button>
+          <button onclick="app.filterCurriculum('كوردات')" data-filter="كوردات" class="filter-pill-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#191C36] text-[#A5B4FC] hover:bg-[#252A4A] transition">
+            3. الكوردات والهارموني (11-15)
+          </button>
+          <button onclick="app.filterCurriculum('احتراف')" data-filter="احتراف" class="filter-pill-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#191C36] text-[#A5B4FC] hover:bg-[#252A4A] transition">
+            4. الأغاني والمقامات والشهادة (16-20)
+          </button>
+        </div>
+
+        <!-- 20 Lessons Grid -->
+        <div id="curriculum-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Dynamically populated -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= VIEW 3: INTERACTIVE LESSON CLASSROOM ================= -->
+    <section id="view-classroom" class="view-panel hidden transition-opacity duration-300">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- Breadcrumb & Header -->
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <div class="flex items-center gap-2 text-xs sm:text-sm text-[#A5B4FC]">
+            <button onclick="app.navigate('curriculum')" class="hover:text-[#FF3366] transition flex items-center gap-1 font-semibold">
+              <i class="fa-solid fa-arrow-right"></i> منهج الـ 20 درس
+            </button>
+            <span>/</span>
+            <span id="classroom-lesson-number" class="text-[#FF3366] font-bold">الدرس 1 من 20</span>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <button onclick="app.openMetronomeModal()" class="bg-[#121426] hover:bg-[#191C36] text-[#FF3366] hover:text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl border border-[#252A4A] transition flex items-center gap-1.5 shadow-sm" title="تشغيل بندول الإيقاع للتمرين">
+              <i class="fa-solid fa-stopwatch text-[#FF3366]"></i>
+              <span>المترونوم ⏱️</span>
+            </button>
+            <button onclick="app.downloadSheetPdf()" class="bg-[#121426] hover:bg-[#191C36] text-[#FFB800] text-xs sm:text-sm font-bold px-4 py-2 rounded-xl border border-[#252A4A] transition flex items-center gap-2" title="تحميل أو طباعة النوتة الموسيقية">
+              <i class="fa-solid fa-file-pdf"></i>
+              <span>تحميل نوتة الدرس (PDF)</span>
+            </button>
+            <button onclick="app.markCurrentLessonComplete()" id="classroom-mark-complete-btn" class="bg-[#10B981] hover:bg-[#059669] text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl shadow-lg shadow-[#10B981]/25 transition flex items-center gap-2">
+              <i class="fa-solid fa-check"></i>
+              <span>تحديد الدرس كمكتمل</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Classroom Layout Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          
+          <!-- Main Left/Center Stage: Video Frame & Interactive Piano Diagram -->
+          <div class="lg:col-span-8 space-y-6">
+            
+            <!-- Video Player Frame Simulation -->
+            <div class="glass-panel p-5 rounded-3xl border border-[#252A4A] space-y-4">
+              <div class="aspect-video bg-[#090A14] rounded-2xl border border-[#252A4A] relative flex flex-col justify-between p-4 sm:p-6 overflow-hidden">
+                
+                <!-- Video Top Bar -->
+                <div class="flex items-center justify-between z-10">
+                  <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-[#FF3366]"></span>
+                    <span class="w-3 h-3 rounded-full bg-[#FFB800]"></span>
+                    <span class="w-3 h-3 rounded-full bg-[#10B981]"></span>
+                    <span class="text-xs font-mono text-[#A5B4FC] mr-2" id="player-status-badge">جاري العرض بجودة 1080p HD</span>
+                  </div>
+                  <div class="text-xs text-[#FF3366] font-bold flex items-center gap-1.5">
+                    <i class="fa-solid fa-music"></i> أكاديمية يوسف
+                  </div>
+                </div>
+
+                <!-- Video Center Presentation Content -->
+                <div class="my-auto text-center z-10 px-4 py-4 space-y-2">
+                  <div class="inline-block bg-[#FF3366]/20 text-[#FF3366] border border-[#FF3366]/30 px-3 py-1 rounded-full text-xs font-bold">
+                    المحاضرة العملية والشرح المرئي
+                  </div>
+                  <h2 class="text-xl sm:text-2xl font-black text-white" id="classroom-lesson-title">عنوان الدرس</h2>
+                  <p class="text-xs sm:text-sm text-[#CBD5E1] max-w-xl mx-auto leading-relaxed" id="classroom-lesson-desc">وصف الدرس</p>
+                </div>
+
+                <!-- Video Bottom Controls Bar -->
+                <div class="bg-[#121426]/95 backdrop-blur-md p-3 rounded-xl border border-[#252A4A] z-20 space-y-2">
+                  <div class="flex items-center gap-3">
+                    <span class="text-xs font-mono text-[#A5B4FC]" id="player-cur-time">00:00</span>
+                    <input type="range" id="player-scrub-bar" min="0" max="100" value="20" class="flex-1 h-1.5 bg-[#191C36] rounded-lg appearance-none cursor-pointer accent-[#FF3366]">
+                    <span class="text-xs font-mono text-[#A5B4FC]">25:00</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                      <button onclick="app.togglePlayPause()" class="w-8 h-8 rounded-lg bg-gradient-to-r from-[#FF3366] to-[#7C3AED] hover:opacity-90 text-white flex items-center justify-center transition">
+                        <i class="fa-solid fa-play text-xs" id="player-play-icon"></i>
+                      </button>
+                      <button onclick="app.onPianoKeyPress('C4')" class="text-xs font-bold bg-[#191C36] hover:bg-[#252A4A] text-[#A5B4FC] hover:text-white px-3 py-1.5 rounded-lg border border-[#252A4A] transition">
+                        <i class="fa-solid fa-music ml-1 text-[#FFB800]"></i> اختبار الصوت
+                      </button>
+                    </div>
+                    <span class="text-[11px] text-[#A5B4FC]">شرح تطبيقي مع كيبورد حقيقي</span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- INTERACTIVE VIRTUAL PIANO / KEYBOARD DIAGRAM & SCALE HIGHLIGHTER -->
+            <div class="glass-panel p-6 rounded-3xl border border-[#252A4A] space-y-4">
+              
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#252A4A] pb-3">
+                <div>
+                  <h3 class="text-base sm:text-lg font-black text-white flex items-center gap-2">
+                    <i class="fa-solid fa-keyboard text-[#FF3366]"></i>
+                    <span id="diagram-scale-title">سبورة البيانو التفاعلية وكاشف السلالم والكوردات</span>
+                  </h3>
+                  <p class="text-xs text-[#A5B4FC] mt-0.5" id="diagram-tips-text">اضغط على أي مفتاح بالماوس أو اللمس لعزفه وسماع صوته الحقيقي عبر Web Audio API</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button onclick="app.playCurrentLessonChord()" class="btn-primary-glow text-xs font-bold px-4 py-2 rounded-xl transition flex items-center gap-1.5 active:scale-95">
+                    <i class="fa-solid fa-play"></i>
+                    <span>عزف النغمات المحددة 🎵</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- SCALE & CHORD HIGHLIGHTER SELECTOR STRIP -->
+              <div class="bg-[#090A14] p-3.5 rounded-2xl border border-[#252A4A] space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2.5">
+                  <div class="flex items-center gap-2 flex-1 min-w-[260px]">
+                    <span class="text-xs text-[#A5B4FC] font-bold flex items-center gap-1.5 whitespace-nowrap">
+                      <i class="fa-solid fa-wand-magic-sparkles text-[#FFB800]"></i> كاشف السلالم والكوردات:
+                    </span>
+                    <select id="scale-chord-selector" onchange="app.onScaleChordSelect(this.value)" class="w-full bg-[#121426] text-white text-xs font-bold px-3 py-1.5 rounded-xl border border-[#252A4A] focus:border-[#FF3366] focus:ring-1 focus:ring-[#FF3366] outline-none cursor-pointer">
+                      <option value="current">🎹 كورد ومخطط الدرس الحالي (تلقائي)</option>
+                      <optgroup label="── السلالم الأساسية (Major Scales) ──">
+                        <option value="c_major">سلم دو الكبير (C Major)</option>
+                        <option value="g_major">سلم صول الكبير (G Major - فا#)</option>
+                        <option value="f_major">سلم فا الكبير (F Major - سيb)</option>
+                        <option value="d_major">سلم ري الكبير (D Major - فا#، دو#)</option>
+                      </optgroup>
+                      <optgroup label="── السلالم الصغيرة (Minor Scales) ──">
+                        <option value="a_minor">سلم لا الصغير الطبيعي (A Minor)</option>
+                        <option value="d_minor">سلم ري الصغير (D Minor)</option>
+                        <option value="e_minor">سلم مي الصغير (E Minor)</option>
+                      </optgroup>
+                      <optgroup label="── الكوردات الأساسية (Chords) ──">
+                        <option value="chord_c">كورد دو الكبير (C Major: C - E - G)</option>
+                        <option value="chord_f">كورد فا الكبير (F Major: F - A - C)</option>
+                        <option value="chord_g">كورد صول الكبير (G Major: G - B - D)</option>
+                        <option value="chord_am">كورد لا الصغير (A Minor: A - C - E)</option>
+                        <option value="chord_dm">كورد ري الصغير (D Minor: D - F - A)</option>
+                        <option value="chord_em">كورد مي الصغير (E Minor: E - G - B)</option>
+                        <option value="chord_g7">كورد صول السابعة (G7: G - B - D - F)</option>
+                      </optgroup>
+                      <optgroup label="── المقامات الشرقية (Oriental Maqamat) ──">
+                        <option value="maqam_bayati">مقام البياتي (Bayati on D)</option>
+                        <option value="maqam_rast">مقام الراست (Rast on C)</option>
+                      </optgroup>
+                    </select>
+                  </div>
+
+                  <div class="flex items-center gap-2">
+                    <button onclick="app.toggleKeyboardHints()" id="btn-toggle-keyboard-hints" class="bg-[#121426] hover:bg-[#191C36] text-[#A5B4FC] hover:text-white text-xs font-bold px-3 py-1.5 rounded-xl border border-[#252A4A] transition flex items-center gap-1.5 shadow-sm">
+                      <i class="fa-solid fa-keyboard text-[#7C3AED]"></i>
+                      <span id="keyboard-hints-label">عزف الكيبورد (A-K)</span>
+                    </button>
+                    <button onclick="app.resetScaleSelection()" class="bg-[#121426] hover:bg-[#191C36] text-[#A5B4FC] hover:text-white text-xs font-bold px-2.5 py-1.5 rounded-xl border border-[#252A4A] transition" title="إعادة ضبط للعزف الحر">
+                      <i class="fa-solid fa-rotate-right"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Info Banner about the Active Scale / Chord -->
+                <div id="scale-highlighter-info" class="text-xs bg-[#121426] p-2.5 rounded-xl border border-[#252A4A] flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="text-[#FFB800] font-black" id="scale-info-name">مخطط الدرس الحالي</span>
+                    <span class="text-[#CBD5E1]" id="scale-info-notes">النغمات المضاءة على مفاتيح البيانو</span>
+                  </div>
+                  <span class="text-[11px] text-[#10B981] font-mono font-bold" id="scale-info-formula">جاهز للعزف التفاعلي 🎹</span>
+                </div>
+              </div>
+
+              <!-- Interactive Piano Keyboard Bed -->
+              <div class="piano-keyboard-container">
+                <div class="piano-keys-bed" id="interactive-piano-bed">
+                  <!-- Generated by app.renderVisualPiano() -->
+                </div>
+              </div>
+
+              <!-- Keyboard Legend & Fingerings Helper -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-xs">
+                <div class="bg-[#090A14] p-3 rounded-xl border border-[#252A4A] flex items-center gap-2.5">
+                  <span class="w-6 h-6 rounded-full bg-gradient-to-r from-[#FF3366] to-[#7C3AED] text-white font-bold flex items-center justify-center text-xs">1</span>
+                  <span class="text-[#CBD5E1]">الإبهام (Thumb)</span>
+                </div>
+                <div class="bg-[#090A14] p-3 rounded-xl border border-[#252A4A] flex items-center gap-2.5">
+                  <span class="w-6 h-6 rounded-full bg-gradient-to-r from-[#FF3366] to-[#7C3AED] text-white font-bold flex items-center justify-center text-xs">3</span>
+                  <span class="text-[#CBD5E1]">الوسطى (Middle)</span>
+                </div>
+                <div class="bg-[#090A14] p-3 rounded-xl border border-[#252A4A] flex items-center gap-2.5">
+                  <span class="w-6 h-6 rounded-full bg-gradient-to-r from-[#FF3366] to-[#7C3AED] text-white font-bold flex items-center justify-center text-xs">5</span>
+                  <span class="text-[#CBD5E1]">الخنصر (Pinky)</span>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Tabbed Materials: Sheet Summary & Quick Quiz -->
+            <div class="glass-panel p-6 rounded-3xl border border-[#252A4A] space-y-6">
+              
+              <div>
+                <h3 class="text-base font-bold text-white mb-3 flex items-center gap-2 border-b border-[#252A4A] pb-2">
+                  <i class="fa-solid fa-book-open text-[#FFB800]"></i>
+                  <span>ملخص النوتة الموسيقية وقواعد التمرين:</span>
+                </h3>
+                <div id="classroom-sheet-summary-content" class="text-[#CBD5E1]">
+                  <!-- Populated dynamically -->
+                </div>
+              </div>
+
+              <!-- Quick Quiz for this Lesson -->
+              <div class="border-t border-[#252A4A] pt-5">
+                <h3 class="text-base font-bold text-white mb-3 flex items-center gap-2">
+                  <i class="fa-solid fa-circle-question text-[#7C3AED]"></i>
+                  <span>اختبار الفهم السريع لهذا الدرس:</span>
+                </h3>
+                <div id="classroom-quiz-area" class="space-y-4">
+                  <!-- Populated dynamically -->
+                </div>
+              </div>
+
+            </div>
+            <!-- PER-LESSON STUDY NOTES (مذكراتي وملاحظاتي الدراسية الخاصة لهذا الدرس) -->
+            <div class="glass-panel p-6 rounded-3xl border border-[#252A4A] space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#252A4A] pb-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#FF3366]/20 to-[#7C3AED]/20 text-[#FF3366] flex items-center justify-center text-base border border-[#FF3366]/30 shadow-sm">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                  </div>
+                  <div>
+                    <h3 class="text-base font-bold text-white flex items-center gap-2">
+                      <span>مذكراتي وملاحظاتي الدراسية الخاصة لهذا الدرس</span>
+                    </h3>
+                    <p class="text-xs text-[#A5B4FC]">سجل تكنيكات أصابعك وسرعات الإيقاع (تُحفظ تلقائياً في المتصفح 💾)</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 text-xs">
+                  <span id="lesson-note-saved-time" class="text-[11px] text-[#10B981] font-mono font-bold"></span>
+                </div>
+              </div>
+
+              <div class="space-y-2">
+                <textarea id="lesson-personal-note-input" rows="3" oninput="app.onLessonNoteInput(this.value)" placeholder="اكتب ملاحظاتك وتكنيكات عزف هذا الدرس هنا (مثال: أسهل طريقة لتبديل كورد صول، سرعة المترونوم المناسبة للتمرين 110 BPM، تمرين اليد اليسرى مرتين يومياً)..." class="w-full bg-[#090A14] text-white text-xs sm:text-sm p-4 rounded-2xl border border-[#252A4A] focus:border-[#FF3366] focus:ring-1 focus:ring-[#FF3366] outline-none transition resize-none leading-relaxed"></textarea>
+                
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                  <div class="flex items-center gap-3 text-xs text-[#A5B4FC]">
+                    <span id="lesson-note-char-count">0 حرف</span>
+                    <span>•</span>
+                    <span class="text-[#10B981] flex items-center gap-1"><i class="fa-solid fa-shield-halved"></i> مذكرات شخصية مشفرة محلياً</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button onclick="app.clearCurrentLessonNote()" class="bg-[#121426] hover:bg-[#191C36] text-[#A5B4FC] hover:text-red-400 text-xs font-semibold px-3 py-1.5 rounded-xl border border-[#252A4A] transition">
+                      <i class="fa-regular fa-trash-can ml-1"></i> مسح
+                    </button>
+                    <button onclick="app.saveCurrentLessonNote()" class="btn-primary-glow text-xs font-bold px-4 py-1.5 rounded-xl transition flex items-center gap-1.5 active:scale-95">
+                      <i class="fa-solid fa-floppy-disk"></i>
+                      <span>حفظ الملاحظة 📝</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+
+          </div>
+
+          <!-- Sidebar: 20 Lessons Playlist -->
+          <div class="lg:col-span-4 space-y-6">
+            
+            <div class="glass-panel rounded-3xl border border-[#252A4A] overflow-hidden">
+              <div class="p-4 bg-[#191C36] border-b border-[#252A4A] flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <i class="fa-solid fa-list-ol text-[#FF3366]"></i>
+                  <h3 class="font-bold text-sm text-white">قائمة الـ 20 درساً</h3>
+                </div>
+                <span class="text-xs bg-[#121426] text-[#A5B4FC] px-2.5 py-1 rounded-full font-mono border border-[#252A4A]">20 درساً</span>
+              </div>
+
+              <div id="classroom-playlist-items" class="p-3 space-y-2 max-h-[620px] overflow-y-auto">
+                <!-- 20 Lesson items populated dynamically -->
+              </div>
+            </div>
+
+            <!-- Certificate Teaser Card -->
+            <div class="glass-panel p-5 rounded-3xl border border-[#FFB800]/30 bg-gradient-to-br from-[#121426] via-[#1E1B4B]/30 to-[#121426] text-center space-y-3">
+              <div class="w-12 h-12 rounded-2xl bg-[#FFB800]/20 text-[#FFB800] flex items-center justify-center text-2xl mx-auto border border-[#FFB800]/30 shadow-lg shadow-[#FFB800]/15">
+                <i class="fa-solid fa-award"></i>
+              </div>
+              <h4 class="text-sm font-bold text-white">شهادة التخرج المعتمدة</h4>
+              <p class="text-xs text-[#A5B4FC] leading-relaxed">
+                أكمل الـ 20 درساً لفتح شهادة إتمام الكورس الرسمية باسمك وتوقيع يوسف جميل.
+              </p>
+              <button onclick="app.navigate('certificate')" class="w-full bg-[#191C36] hover:bg-[#252A4A] text-[#FFB800] text-xs font-bold py-2 rounded-xl border border-[#252A4A] transition">
+                معاينة الشهادة
+              </button>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= VIEW 4: STUDENT DASHBOARD & ROADMAP ================= -->
+    <section id="view-dashboard" class="view-panel hidden transition-opacity duration-300">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        
+        <!-- Profile Banner -->
+        <div class="glass-panel p-6 sm:p-8 rounded-3xl border border-[#252A4A] mb-8 relative overflow-hidden">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+            
+            <div class="md:col-span-8 flex flex-col sm:flex-row items-center sm:items-start gap-5 text-center sm:text-right">
+              <div class="relative group">
+                <img src="avatar.jpg" onerror="this.onerror=null; this.src='C:/Users/Z/.gemini/antigravity/brain/44b673b1-0afe-4951-a377-ac9ec0892cb3/.user_uploaded/media_1794995853554_80db019f.jpg';" 
+                     alt="يوسف جميل" 
+                     class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover object-top border-2 border-[#FF3366] shadow-xl shadow-[#FF3366]/20 ring-4 ring-[#7C3AED]/40">
+                <span class="absolute -bottom-1 -right-1 bg-gradient-to-r from-[#FF3366] to-[#7C3AED] text-white rounded-full p-1.5 text-xs shadow-md" title="المصمم والمطور">
+                  <i class="fa-solid fa-music"></i>
+                </span>
+              </div>
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                  <h2 class="text-2xl font-black text-white" id="dash-student-name">يوسف جميل</h2>
+                  <span class="bg-[#FF3366]/20 text-[#FF3366] text-xs font-bold px-2.5 py-0.5 rounded-full border border-[#FF3366]/30">تصميم يوسف جميل 🏆</span>
+                </div>
+                <p class="text-xs sm:text-sm text-[#A5B4FC]">
+                  طالب أكاديمية يوسف • كورس الأورج الشامل (20 درساً)
+                </p>
+                <div class="flex items-center justify-center sm:justify-start gap-3 pt-2 text-xs text-[#CBD5E1]">
+                  <span class="bg-[#090A14] px-3 py-1 rounded-lg border border-[#252A4A]">
+                    <i class="fa-solid fa-fire text-[#FF3366] ml-1"></i> <span id="dash-streak-days">6 أيام</span> تدريب متتالي
+                  </span>
+                  <span class="bg-[#090A14] px-3 py-1 rounded-lg border border-[#252A4A]">
+                    <i class="fa-solid fa-clock text-[#FFB800] ml-1"></i> وقت التمرين: <span id="dash-practice-hours">2 ساعة</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Overall Progress Widget -->
+            <div class="md:col-span-4 bg-[#090A14]/90 p-5 rounded-2xl border border-[#252A4A] space-y-3">
+              <div class="flex items-center justify-between text-xs font-bold">
+                <span class="text-[#A5B4FC]">التقدم في الـ 20 درساً</span>
+                <span class="text-[#FFB800] font-mono text-sm" id="dash-progress-percent">10%</span>
+              </div>
+              <div class="w-full bg-[#191C36] h-2.5 rounded-full overflow-hidden">
+                <div id="dash-progress-fill" class="bg-gradient-to-r from-[#FF3366] via-[#7C3AED] to-[#FFB800] h-full rounded-full transition-all duration-500" style="width: 10%;"></div>
+              </div>
+              <div class="flex items-center justify-between text-[11px] text-[#A5B4FC]">
+                <span id="dash-completed-count">2 / 20 درساً</span>
+                <button onclick="app.navigate('curriculum')" class="text-[#FF3366] hover:underline font-bold">متابعة المنهج</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- 4 Milestone Badges -->
+        <h3 class="text-lg font-bold text-white mb-4">محطات التطور الموسيقي في الـ 20 درساً:</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+          
+          <div id="milestone-badge-1" class="glass-panel p-5 rounded-2xl border border-[#252A4A] space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-[#A5B4FC]">المحطة 1 (الدروس 1-5)</span>
+              <i class="fa-solid fa-seedling text-[#FF3366] text-lg"></i>
+            </div>
+            <h4 class="font-bold text-sm text-white">المبتدئ الواعد</h4>
+            <p class="text-[11px] text-[#CBD5E1] leading-relaxed">إتقان أوضاع الأصابع، المفاتيح البيضاء والسوداء، وقراءة النوتة.</p>
+          </div>
+
+          <div id="milestone-badge-2" class="glass-panel p-5 rounded-2xl border border-[#252A4A] space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-[#A5B4FC]">المحطة 2 (الدروس 6-10)</span>
+              <i class="fa-solid fa-hands text-[#7C3AED] text-lg"></i>
+            </div>
+            <h4 class="font-bold text-sm text-white">عازف السلالم</h4>
+            <p class="text-[11px] text-[#CBD5E1] leading-relaxed">إتقان حركة الإبهام، استقلال اليدين، والسلالم الكبيرة والصغيرة.</p>
+          </div>
+
+          <div id="milestone-badge-3" class="glass-panel p-5 rounded-2xl border border-[#252A4A] space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-[#A5B4FC]">المحطة 3 (الدروس 11-15)</span>
+              <i class="fa-solid fa-guitar text-[#FFB800] text-lg"></i>
+            </div>
+            <h4 class="font-bold text-sm text-white">سيد الهارموني</h4>
+            <p class="text-[11px] text-[#CBD5E1] leading-relaxed">عزف الكوردات الثلاثية، انقلاباتها، والآربيجيو الممتد.</p>
+          </div>
+
+          <div id="milestone-badge-4" class="glass-panel p-5 rounded-2xl border border-[#252A4A] space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-[#A5B4FC]">المحطة 4 (الدروس 16-20)</span>
+              <i class="fa-solid fa-trophy text-[#10B981] text-lg"></i>
+            </div>
+            <h4 class="font-bold text-sm text-white">الموسيقار المتخرج</h4>
+            <p class="text-[11px] text-[#CBD5E1] leading-relaxed">عزف المقامات الشرقية، الأغاني الكاملة، واستحقاق الشهادة.</p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= VIEW 5: FINAL COMPLETION CERTIFICATE ================= -->
+    <section id="view-certificate" class="view-panel hidden transition-opacity duration-300">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        
+        <!-- Controls Bar -->
+        <div class="glass-panel p-5 rounded-3xl border border-[#252A4A] flex flex-wrap items-center justify-between gap-4 mb-8">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-black text-white">شهادة التخرج المعتمدة من الأكاديمية</h2>
+            <p class="text-xs text-[#A5B4FC] mt-0.5">تمنح للطالب بعد إتمام الـ 20 درساً العمليين بنجاح.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <!-- Edit Student Name Input for Certificate -->
+            <div class="flex items-center gap-2 bg-[#090A14] border border-[#252A4A] px-3 py-1.5 rounded-xl">
+              <span class="text-xs text-[#A5B4FC] font-bold">الاسم في الشهادة:</span>
+              <input type="text" id="cert-edit-name-input" value="يوسف جميل" oninput="app.updateCertificateStudentName(this.value)" class="bg-transparent text-sm font-bold text-[#FFB800] focus:outline-none w-36">
+            </div>
+
+            <!-- Demo Unlock Button for testing -->
+            <button onclick="app.unlockDemoCertificate()" class="bg-[#121426] hover:bg-[#191C36] text-[#FFB800] text-xs font-bold px-3.5 py-2 rounded-xl border border-[#252A4A] transition" title="فتح جميع الدروس والشهادة فوراً للتجربة">
+              <i class="fa-solid fa-wand-magic-sparkles ml-1"></i> فتح تجريبي للشهادة
+            </button>
+
+            <!-- Print / Download Button -->
+            <button onclick="app.printCertificate()" class="btn-primary-glow text-xs sm:text-sm font-bold px-5 py-2 rounded-xl transition flex items-center gap-2">
+              <i class="fa-solid fa-print"></i>
+              <span>طباعة / حفظ الشهادة PDF</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Certificate Frame Container -->
+        <div class="relative">
+          
+          <!-- Lock Overlay if not yet 20 lessons completed -->
+          <div id="cert-lock-overlay" class="absolute inset-0 bg-[#090A14]/88 backdrop-blur-md z-30 rounded-3xl flex flex-col items-center justify-center text-center p-6 space-y-4">
+            <div class="w-16 h-16 rounded-2xl bg-[#FF3366]/20 text-[#FF3366] flex items-center justify-center text-3xl border border-[#FF3366]/35 shadow-lg shadow-[#FF3366]/20">
+              <i class="fa-solid fa-lock"></i>
+            </div>
+            <h3 class="text-2xl font-black text-white">الشهادة مقفولة حتى إتمام الـ 20 درساً</h3>
+            <p class="text-sm text-[#CBD5E1] max-w-md leading-relaxed">
+              لقد أكملت حتى الآن جزءاً من المنهج. واصل إنجاز الدروس في قاعة العزف، أو اضغط زر «فتح تجريبي للشهادة» أعلاه للمعاينة الفورية!
+            </p>
+            <div class="flex items-center gap-3 pt-2">
+              <button onclick="app.unlockDemoCertificate()" class="btn-primary-glow font-bold px-6 py-2.5 rounded-xl shadow-lg text-sm">
+                فتح الشهادة تجريبياً الآن
+              </button>
+              <button onclick="app.navigate('curriculum')" class="bg-[#121426] text-[#A5B4FC] hover:text-white font-bold px-6 py-2.5 rounded-xl border border-[#252A4A] text-sm">
+                متابعة الدروس
+              </button>
+            </div>
+          </div>
+
+          <!-- RENDERED OFFICIAL CERTIFICATE -->
+          <div id="rendered-certificate-frame" class="certificate-frame p-8 sm:p-14 rounded-3xl text-center space-y-6">
+            
+            <!-- Certificate Header -->
+            <div class="flex items-center justify-between border-b-2 border-[#FFB800]/40 pb-6">
+              <div class="text-right">
+                <span class="text-xs text-[#FFB800] font-mono font-bold tracking-wider">OFFICIAL MUSIC DIPLOMA</span>
+                <h4 class="text-xl font-black text-white">أكاديمية يوسف لتعليم الأورج والبيانو</h4>
+                <p class="text-xs text-[#A5B4FC]">Youssef Academy of Music & Keyboard Arts</p>
+              </div>
+
+              <!-- Logo & Badge -->
+              <div class="w-16 h-16 rounded-full bg-gradient-to-tr from-[#FF3366] to-[#7C3AED] flex items-center justify-center text-white text-2xl font-bold shadow-lg shadow-[#FF3366]/30">
+                <i class="fa-solid fa-award"></i>
+              </div>
+
+              <div class="text-left font-mono text-xs text-[#A5B4FC]">
+                <div>كود التحقق: <span class="text-[#FFB800] font-bold" id="cert-serial-display">YA-2026-9872</span></div>
+                <div id="cert-date-display">20 نوفمبر 2026</div>
+              </div>
+            </div>
+
+            <!-- Certificate Body -->
+            <div class="py-4 space-y-4">
+              <span class="text-xs uppercase tracking-widest text-[#A5B4FC] font-bold">تشهد إدارة الأكاديمية بأن الطالب المبدع:</span>
+              
+              <h2 class="text-3xl sm:text-5xl font-black gradient-text-primary py-2" id="cert-student-name-display">
+                يوسف جميل
+              </h2>
+
+              <p class="text-sm sm:text-base text-[#CBD5E1] max-w-2xl mx-auto leading-relaxed">
+                قد أتم بنجاح وتفوق متطلبات <span class="text-[#FF3366] font-bold">كورس العزف الشامل على الأورج والبيانو (20 درساً عملياً)</span>، متضمناً قراءة النوتة، تكنيك السلالم، الكوردات الثلاثية، الهارموني، والمقامات الموسيقية، وأصبح مؤهلاً للعزف والارتجال الموسيقي المستقل.
+              </p>
+            </div>
+
+            <!-- Signatures and Gold Seal -->
+            <div class="flex flex-col sm:flex-row items-center justify-between pt-6 border-t-2 border-[#FFB800]/40 gap-6">
+              
+              <div class="text-center sm:text-right space-y-1">
+                <span class="text-xs text-[#A5B4FC]">المؤسس والمشرف العام:</span>
+                <div class="text-lg font-black text-white">يوسف جميل</div>
+                <div class="text-xs text-[#FF3366] font-mono">Youssef Gamil</div>
+              </div>
+
+              <!-- Royal Gold Seal -->
+              <div class="certificate-seal">
+                <i class="fa-solid fa-certificate text-2xl mb-1 text-white"></i>
+                <span class="text-[9px] font-black uppercase tracking-wider text-white">CERTIFIED</span>
+                <span class="text-[8px] text-[#FEF3C7] font-bold">20 LESSONS</span>
+              </div>
+
+              <div class="text-center sm:text-left space-y-1">
+                <span class="text-xs text-[#A5B4FC]">الاعتماد والختم:</span>
+                <div class="text-base font-bold text-[#FFB800]">أكاديمية يوسف الموسيقية</div>
+                <div class="text-[10px] text-[#A5B4FC]">تمت المصادقة الرقمية</div>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= ACTIVATION MODAL ================= -->
+  <div id="modal-activation" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#090A14]/85 backdrop-blur-md hidden transition-all duration-300">
+    <div class="relative w-full max-w-lg bg-[#121426] rounded-3xl border border-[#252A4A] p-6 sm:p-8 shadow-2xl space-y-5 animate-in fade-in zoom-in-95">
+      
+      <button onclick="app.closeActivationModal()" class="absolute top-5 left-5 w-8 h-8 rounded-full bg-[#191C36] hover:bg-[#252A4A] text-[#A5B4FC] hover:text-white flex items-center justify-center transition border border-[#252A4A]">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="text-center">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-[#FF3366] to-[#7C3AED] text-white flex items-center justify-center text-3xl mx-auto mb-3 shadow-lg shadow-[#FF3366]/25">
+          <i class="fa-solid fa-key"></i>
+        </div>
+        <h3 class="text-2xl font-black text-white">تفعيل كورس الـ 20 درساً بالكامل</h3>
+        <p class="text-xs sm:text-sm text-[#A5B4FC] mt-1">أدخل كود الوصول لفتح كافة الدروس ومذكرات النوتة والشهادة فوراً</p>
+      </div>
+
+      <!-- Quick Demo Code Pills -->
+      <div class="bg-[#090A14] p-4 rounded-2xl border border-[#252A4A] space-y-2">
+        <span class="text-xs font-bold text-[#CBD5E1] block">أكواد تجريبية جاهزة (اضغط لتطبيق الكود):</span>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="app.fillActivationCode('YOUSSEF2026')" class="text-xs bg-[#121426] hover:bg-[#191C36] text-[#FFB800] border border-[#FFB800]/35 font-mono font-bold px-3 py-1.5 rounded-xl transition active:scale-95 flex items-center gap-1.5">
+            <span>YOUSSEF2026</span>
+            <span class="text-[10px] text-[#A5B4FC]">(VIP كورس كامل)</span>
+          </button>
+          <button type="button" onclick="app.fillActivationCode('PIANO2026')" class="text-xs bg-[#121426] hover:bg-[#191C36] text-[#FF5C85] border border-[#FF3366]/35 font-mono font-bold px-3 py-1.5 rounded-xl transition active:scale-95 flex items-center gap-1.5">
+            <span>PIANO2026</span>
+          </button>
+        </div>
+      </div>
+
+      <form onsubmit="app.handleApplyActivation(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-[#CBD5E1] mb-1.5">كود التفعيل *</label>
+          <input type="text" id="activation-code-input" required placeholder="مثال: YOUSSEF2026" class="w-full uppercase font-mono tracking-widest text-center bg-[#090A14] border border-[#252A4A] text-white placeholder-slate-500 px-4 py-3 rounded-xl text-base focus:outline-none focus:border-[#FF3366] focus:ring-1 focus:ring-[#FF3366]">
+        </div>
+
+        <div id="activation-feedback" class="hidden text-xs p-3 rounded-xl font-bold"></div>
+
+        <button type="submit" class="w-full btn-primary-glow font-black py-3.5 rounded-xl transition active:scale-95 flex items-center justify-center gap-2">
+          <i class="fa-solid fa-unlock"></i>
+          <span>فتح المنهج والشهادة الآن</span>
+        </button>
+      </form>
+
+    </div>
+  </div>
+
+  
+  <!-- ================= MODAL: BUILT-IN METRONOME (بندول الإيقاع) ================= -->
+  <div id="modal-metronome" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#090A14]/85 backdrop-blur-md hidden transition-all duration-300">
+    <div class="relative w-full max-w-md bg-[#121426] rounded-3xl border border-[#252A4A] p-6 sm:p-7 shadow-2xl space-y-5 animate-in fade-in zoom-in-95">
+      
+      <button onclick="app.closeMetronomeModal()" class="absolute top-5 left-5 w-8 h-8 rounded-full bg-[#191C36] hover:bg-[#252A4A] text-[#A5B4FC] hover:text-white flex items-center justify-center transition border border-[#252A4A]">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <!-- Metronome Header -->
+      <div class="text-center">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#FF3366] to-[#7C3AED] text-white flex items-center justify-center text-2xl mx-auto mb-2.5 shadow-lg shadow-[#FF3366]/25">
+          <i class="fa-solid fa-stopwatch"></i>
+        </div>
+        <h3 class="text-xl font-black text-white">بندول الإيقاع التفاعلي (المترونوم)</h3>
+        <p class="text-xs text-[#A5B4FC] mt-0.5">اضبط السرعة والميزان لضبط زمن العزف والسلالم الموسيقية</p>
+      </div>
+
+      <!-- Visual Swinging Pendulum -->
+      <div class="metronome-pendulum-container" id="metronome-pendulum-box">
+        <div class="metronome-arm" id="metronome-arm">
+          <div class="metronome-weight"></div>
+        </div>
+      </div>
+
+      <!-- Beat LED Indicators -->
+      <div class="flex items-center justify-center gap-3 py-1" id="metronome-beat-dots">
+        <!-- Rendered based on time signature (4 dots by default) -->
+        <span class="metronome-beat-dot"></span>
+        <span class="metronome-beat-dot"></span>
+        <span class="metronome-beat-dot"></span>
+        <span class="metronome-beat-dot"></span>
+      </div>
+
+      <!-- BPM Display & Fine Adjustments -->
+      <div class="bg-[#090A14] p-4 rounded-2xl border border-[#252A4A] text-center space-y-3">
+        <div class="flex items-center justify-center gap-3">
+          <button onclick="app.adjustMetronomeBpm(-5)" class="w-9 h-9 rounded-xl bg-[#191C36] hover:bg-[#252A4A] text-white font-bold text-xs transition border border-[#252A4A]">-5</button>
+          <button onclick="app.adjustMetronomeBpm(-1)" class="w-9 h-9 rounded-xl bg-[#191C36] hover:bg-[#252A4A] text-white font-bold text-xs transition border border-[#252A4A]">-1</button>
+          
+          <div class="px-4">
+            <div class="text-3xl font-black font-mono text-white leading-tight" id="metronome-bpm-display">100</div>
+            <div class="text-[11px] text-[#FFB800] font-bold" id="metronome-tempo-name">Andante / معتدل مريح</div>
+          </div>
+
+          <button onclick="app.adjustMetronomeBpm(1)" class="w-9 h-9 rounded-xl bg-[#191C36] hover:bg-[#252A4A] text-white font-bold text-xs transition border border-[#252A4A]">+1</button>
+          <button onclick="app.adjustMetronomeBpm(5)" class="w-9 h-9 rounded-xl bg-[#191C36] hover:bg-[#252A4A] text-white font-bold text-xs transition border border-[#252A4A]">+5</button>
+        </div>
+
+        <!-- Slider Range -->
+        <input type="range" id="metronome-bpm-slider" min="40" max="240" value="100" oninput="app.setMetronomeBpm(this.value)" class="w-full h-2 bg-[#191C36] rounded-lg appearance-none cursor-pointer accent-[#FF3366]">
+      </div>
+
+      <!-- Quick Tempo Presets -->
+      <div class="flex flex-wrap items-center justify-center gap-1.5 text-xs">
+        <button onclick="app.setMetronomeBpm(60)" class="px-2.5 py-1 rounded-lg bg-[#191C36] hover:bg-[#252A4A] text-[#A5B4FC] hover:text-white border border-[#252A4A] font-medium">Largo (60)</button>
+        <button onclick="app.setMetronomeBpm(90)" class="px-2.5 py-1 rounded-lg bg-[#191C36] hover:bg-[#252A4A] text-[#A5B4FC] hover:text-white border border-[#252A4A] font-medium">Andante (90)</button>
+        <button onclick="app.setMetronomeBpm(112)" class="px-2.5 py-1 rounded-lg bg-[#191C36] hover:bg-[#252A4A] text-[#A5B4FC] hover:text-white border border-[#252A4A] font-medium">Moderato (112)</button>
+        <button onclick="app.setMetronomeBpm(140)" class="px-2.5 py-1 rounded-lg bg-[#191C36] hover:bg-[#252A4A] text-[#A5B4FC] hover:text-white border border-[#252A4A] font-medium">Allegro (140)</button>
+        <button onclick="app.setMetronomeBpm(180)" class="px-2.5 py-1 rounded-lg bg-[#191C36] hover:bg-[#252A4A] text-[#A5B4FC] hover:text-white border border-[#252A4A] font-medium">Presto (180)</button>
+      </div>
+
+      <!-- Time Signatures -->
+      <div class="flex items-center justify-center gap-2 pt-1 border-t border-[#252A4A]">
+        <span class="text-xs text-[#A5B4FC] ml-1">الميزان الإيقاعي:</span>
+        <button onclick="app.setMetronomeSignature(4)" id="sig-btn-4" class="px-3 py-1 rounded-lg text-xs font-bold bg-[#FF3366] text-white shadow-sm">4/4</button>
+        <button onclick="app.setMetronomeSignature(3)" id="sig-btn-3" class="px-3 py-1 rounded-lg text-xs font-bold bg-[#191C36] text-[#A5B4FC] hover:bg-[#252A4A]">3/4</button>
+        <button onclick="app.setMetronomeSignature(2)" id="sig-btn-2" class="px-3 py-1 rounded-lg text-xs font-bold bg-[#191C36] text-[#A5B4FC] hover:bg-[#252A4A]">2/4</button>
+        <button onclick="app.setMetronomeSignature(6)" id="sig-btn-6" class="px-3 py-1 rounded-lg text-xs font-bold bg-[#191C36] text-[#A5B4FC] hover:bg-[#252A4A]">6/8</button>
+      </div>
+
+      <!-- Start/Stop Toggle CTA -->
+      <button onclick="app.toggleMetronome()" id="btn-metronome-toggle-play" class="w-full btn-primary-glow font-black py-3.5 rounded-xl transition flex items-center justify-center gap-2 active:scale-95 text-base">
+        <i class="fa-solid fa-play" id="metronome-play-icon"></i>
+        <span id="metronome-play-label">بدء تشغيل النبض الموسيقي</span>
+      </button>
+
+    </div>
+  </div>
+
+  <!-- ================= MODAL: SHARE PROGRESS & ACHIEVEMENTS ================= -->
+  <div id="modal-share" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#090A14]/85 backdrop-blur-md hidden transition-all duration-300">
+    <div class="relative w-full max-w-md bg-[#121426] rounded-3xl border border-[#252A4A] p-6 sm:p-7 shadow-2xl space-y-5 animate-in fade-in zoom-in-95">
+      
+      <button onclick="app.closeShareModal()" class="absolute top-5 left-5 w-8 h-8 rounded-full bg-[#191C36] hover:bg-[#252A4A] text-[#A5B4FC] hover:text-white flex items-center justify-center transition border border-[#252A4A]">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="text-center">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#FF3366] to-[#7C3AED] text-white flex items-center justify-center text-2xl mx-auto mb-2.5 shadow-lg shadow-[#FF3366]/25">
+          <i class="fa-solid fa-share-nodes"></i>
+        </div>
+        <h3 class="text-xl font-black text-white">مشاركة إنجازك الموسيقي</h3>
+        <p class="text-xs text-[#A5B4FC] mt-0.5">شارك تقدمك في أكاديمية يوسف مع أصدقائك ومجتمع الموسيقى</p>
+      </div>
+
+      <!-- Visual Share Preview Card -->
+      <div class="share-preview-card p-4 rounded-2xl border border-[#FF3366]/40 space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <img src="avatar.jpg" alt="يوسف جميل" class="w-10 h-10 rounded-full object-cover object-top ring-2 ring-[#FF3366]">
+            <div>
+              <div class="text-xs font-black text-white" id="share-card-student-name">يوسف جميل</div>
+              <div class="text-[10px] text-[#FF3366] font-bold">أكاديمية يوسف للأورج والبيانو</div>
+            </div>
+          </div>
+          <span class="text-[10px] bg-[#10B981]/20 text-[#10B981] font-bold px-2 py-0.5 rounded-full border border-[#10B981]/30" id="share-card-badge">إنجاز موسيقي</span>
+        </div>
+
+        <div class="bg-[#090A14]/90 p-3 rounded-xl border border-[#252A4A] text-xs space-y-1.5">
+          <div class="text-white font-bold" id="share-card-headline">أنجزت 2 من 20 درساً في كورس العزف الشامل 🎹</div>
+          <div class="flex items-center justify-between text-[11px] text-[#A5B4FC]">
+            <span>🔥 تدريب متتالي: <strong class="text-white" id="share-card-streak">6 أيام</strong></span>
+            <span>⭐ الخبرة: <strong class="text-[#FFB800]" id="share-card-xp">350 XP</strong></span>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-[10px] text-[#A5B4FC] pt-1">
+          <span class="font-bold text-[#FFB800]">تصميم يوسف جميل 🌟</span>
+          <span>من الصفر إلى الاحتراف</span>
+        </div>
+      </div>
+
+      <!-- Share Text Box -->
+      <div>
+        <label class="block text-xs font-bold text-[#CBD5E1] mb-1">نص المشاركة الجاهز:</label>
+        <textarea id="share-text-box" readonly rows="3" class="w-full bg-[#090A14] text-xs p-3 rounded-xl border border-[#252A4A] text-[#CBD5E1] resize-none outline-none leading-relaxed"></textarea>
+      </div>
+
+      <!-- Social & Copy Buttons -->
+      <div class="space-y-2">
+        <button onclick="app.copyShareText()" class="w-full btn-primary-glow font-bold py-2.5 rounded-xl transition flex items-center justify-center gap-2 text-xs sm:text-sm active:scale-95">
+          <i class="fa-solid fa-copy"></i>
+          <span>نسخ نص المشاركة إلى الحافظة</span>
+        </button>
+
+        <div class="grid grid-cols-3 gap-2">
+          <button onclick="app.shareToWhatsapp()" class="bg-[#121426] hover:bg-[#25D366]/20 text-[#25D366] hover:text-white border border-[#252A4A] hover:border-[#25D366]/40 font-bold py-2 rounded-xl text-xs transition flex items-center justify-center gap-1.5">
+            <i class="fa-brands fa-whatsapp text-sm"></i> واتساب
+          </button>
+          <button onclick="app.shareToTelegram()" class="bg-[#121426] hover:bg-[#0088cc]/20 text-[#0088cc] hover:text-white border border-[#252A4A] hover:border-[#0088cc]/40 font-bold py-2 rounded-xl text-xs transition flex items-center justify-center gap-1.5">
+            <i class="fa-brands fa-telegram text-sm"></i> تيليجرام
+          </button>
+          <button onclick="app.shareToTwitter()" class="bg-[#121426] hover:bg-[#1DA1F2]/20 text-[#1DA1F2] hover:text-white border border-[#252A4A] hover:border-[#1DA1F2]/40 font-bold py-2 rounded-xl text-xs transition flex items-center justify-center gap-1.5">
+            <i class="fa-brands fa-x-twitter text-sm"></i> X (تويتر)
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= MODAL: INSTRUCTOR / ADMIN CONSOLE (لوحة تحكم وإدارة المدرب) ================= -->
+  <div id="modal-admin" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#090A14]/85 backdrop-blur-md hidden transition-all duration-300">
+    <div class="relative w-full max-w-3xl bg-[#121426] rounded-3xl border border-[#252A4A] p-6 sm:p-8 shadow-2xl space-y-6 max-h-[90vh] overflow-y-auto animate-in fade-in zoom-in-95">
+      
+      <button onclick="app.closeAdminModal()" class="absolute top-5 left-5 w-8 h-8 rounded-full bg-[#191C36] hover:bg-[#252A4A] text-[#A5B4FC] hover:text-white flex items-center justify-center transition border border-[#252A4A]">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <!-- Admin Header -->
+      <div class="flex items-center gap-3.5 border-b border-[#252A4A] pb-4">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#FF3366] to-[#7C3AED] text-white flex items-center justify-center text-2xl shadow-lg shadow-[#FF3366]/25">
+          <i class="fa-solid fa-user-gear"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h3 class="text-xl font-black text-white">لوحة تحكم وإدارة المدرب (Instructor Console)</h3>
+            <span class="bg-[#FF3366]/20 text-[#FF3366] border border-[#FF3366]/30 text-[10px] font-bold px-2 py-0.5 rounded-full">إدارة مباشرة</span>
+          </div>
+          <p class="text-xs text-[#A5B4FC]">إنشاء وإدارة أكواد التفعيل، تعديل محتوى الـ 20 درساً، والتحكم في إحصائيات الأكاديمية</p>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="flex flex-wrap items-center gap-2 border-b border-[#252A4A] pb-3">
+        <button onclick="app.switchAdminTab('codes')" id="admin-tab-codes" class="admin-tab-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+          <i class="fa-solid fa-key"></i> إدارة أكواد التفعيل
+        </button>
+        <button onclick="app.switchAdminTab('lessons')" id="admin-tab-lessons" class="admin-tab-btn bg-[#191C36] hover:bg-[#252A4A] text-[#A5B4FC] hover:text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+          <i class="fa-solid fa-pen-to-square"></i> تعديل محتوى الدروس
+        </button>
+        <button onclick="app.switchAdminTab('controls')" id="admin-tab-controls" class="admin-tab-btn bg-[#191C36] hover:bg-[#252A4A] text-[#A5B4FC] hover:text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+          <i class="fa-solid fa-sliders"></i> التحكم السريع والإحصائيات
+        </button>
+      </div>
+
+      <!-- TAB 1: ACTIVATION CODES MANAGER -->
+      <div id="admin-panel-codes" class="space-y-5">
+        
+        <!-- Add Code Form -->
+        <div class="bg-[#090A14] p-4 sm:p-5 rounded-2xl border border-[#252A4A] space-y-3">
+          <h4 class="text-xs sm:text-sm font-bold text-white flex items-center gap-1.5">
+            <i class="fa-solid fa-plus-circle text-[#FF3366]"></i> إنشاء كود تفعيل جديد للكورس:
+          </h4>
+          <form onsubmit="app.handleCreateAdminCode(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+            <div class="sm:col-span-4">
+              <label class="block text-[11px] text-[#A5B4FC] mb-1">رمز الكود *</label>
+              <input type="text" id="admin-new-code-input" required placeholder="مثال: MAESTRO2026" class="w-full uppercase font-mono bg-[#121426] border border-[#252A4A] text-white px-3 py-2 rounded-xl text-xs focus:border-[#FF3366] outline-none">
+            </div>
+            <div class="sm:col-span-4">
+              <label class="block text-[11px] text-[#A5B4FC] mb-1">وصف الكود / الفئة</label>
+              <input type="text" id="admin-new-code-name" placeholder="كود VIP للطلاب المتميزين" class="w-full bg-[#121426] border border-[#252A4A] text-white px-3 py-2 rounded-xl text-xs focus:border-[#FF3366] outline-none">
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-[11px] text-[#A5B4FC] mb-1">الخصم</label>
+              <input type="text" id="admin-new-code-discount" value="100%" class="w-full bg-[#121426] border border-[#252A4A] text-white px-3 py-2 rounded-xl text-xs focus:border-[#FF3366] outline-none">
+            </div>
+            <div class="sm:col-span-2 flex items-end">
+              <button type="submit" class="w-full btn-primary-glow font-bold py-2 rounded-xl text-xs transition">
+                + إنشاء الكود
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Codes Table -->
+        <div class="space-y-2">
+          <h4 class="text-xs font-bold text-[#A5B4FC]">الأكواد المسجلة في المنصة:</h4>
+          <div class="overflow-x-auto rounded-2xl border border-[#252A4A]">
+            <table class="w-full text-right text-xs">
+              <thead class="bg-[#191C36] text-[#A5B4FC] border-b border-[#252A4A]">
+                <tr>
+                  <th class="p-3">رمز الكود</th>
+                  <th class="p-3">الاسم والوصف</th>
+                  <th class="p-3">نسبة الخصم</th>
+                  <th class="p-3">الحالة</th>
+                  <th class="p-3">مرات الاستخدام</th>
+                  <th class="p-3 text-center">الإجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="admin-codes-table-body" class="divide-y divide-[#252A4A] bg-[#090A14]">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- TAB 2: LESSON CONTENT EDITOR -->
+      <div id="admin-panel-lessons" class="hidden space-y-4">
+        
+        <div class="bg-[#090A14] p-4 rounded-2xl border border-[#252A4A] space-y-3">
+          <label class="block text-xs font-bold text-white">اختر الدرس المطلوب تعديله:</label>
+          <select id="admin-lesson-select" onchange="app.loadLessonToAdminEditor(this.value)" class="w-full bg-[#121426] text-white text-xs font-bold px-3 py-2 rounded-xl border border-[#252A4A] focus:border-[#FF3366] outline-none">
+            <!-- Populated with all 20 lessons -->
+          </select>
+        </div>
+
+        <form onsubmit="app.handleSaveAdminLessonEdit(event)" class="space-y-4 bg-[#090A14] p-5 rounded-2xl border border-[#252A4A]">
+          <div>
+            <label class="block text-xs font-bold text-[#A5B4FC] mb-1">عنوان الدرس</label>
+            <input type="text" id="admin-edit-lesson-title" required class="w-full bg-[#121426] border border-[#252A4A] text-white px-3 py-2 rounded-xl text-xs focus:border-[#FF3366] outline-none font-bold">
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-[#A5B4FC] mb-1">وصف الدرس والهدف التعليمي</label>
+            <textarea id="admin-edit-lesson-desc" rows="2" class="w-full bg-[#121426] border border-[#252A4A] text-white px-3 py-2 rounded-xl text-xs focus:border-[#FF3366] outline-none leading-relaxed"></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-[#A5B4FC] mb-1">المستوى</label>
+              <input type="text" id="admin-edit-lesson-level" class="w-full bg-[#121426] border border-[#252A4A] text-white px-3 py-2 rounded-xl text-xs focus:border-[#FF3366] outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-[#A5B4FC] mb-1">المدة التقريبية</label>
+              <input type="text" id="admin-edit-lesson-duration" class="w-full bg-[#121426] border border-[#252A4A] text-white px-3 py-2 rounded-xl text-xs focus:border-[#FF3366] outline-none">
+            </div>
+          </div>
+
+          <!-- Quick Quiz Question Editor -->
+          <div class="border-t border-[#252A4A] pt-3 space-y-2">
+            <label class="block text-xs font-bold text-[#FFB800] flex items-center gap-1.5">
+              <i class="fa-solid fa-circle-question"></i> سؤال الكويز السريع لهذا الدرس:
+            </label>
+            <input type="text" id="admin-edit-quiz-question" class="w-full bg-[#121426] border border-[#252A4A] text-white px-3 py-2 rounded-xl text-xs focus:border-[#FF3366] outline-none">
+          </div>
+
+          <div class="flex items-center justify-end gap-2 pt-2">
+            <button type="submit" class="btn-primary-glow font-bold px-6 py-2.5 rounded-xl text-xs transition">
+              <i class="fa-solid fa-check ml-1"></i> حفظ تعديلات الدرس في النظام
+            </button>
+          </div>
+        </form>
+
+      </div>
+
+      <!-- TAB 3: QUICK CONTROLS & STATS -->
+      <div id="admin-panel-controls" class="hidden space-y-4">
+        
+        <!-- Stats Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="bg-[#090A14] p-4 rounded-2xl border border-[#252A4A] text-center">
+            <div class="text-2xl font-black text-[#FF3366]" id="admin-stat-codes-count">0</div>
+            <div class="text-xs text-[#A5B4FC] mt-0.5">أكواد تفعيل مسجلة</div>
+          </div>
+          <div class="bg-[#090A14] p-4 rounded-2xl border border-[#252A4A] text-center">
+            <div class="text-2xl font-black text-[#7C3AED]" id="admin-stat-notes-count">0</div>
+            <div class="text-xs text-[#A5B4FC] mt-0.5">ملاحظة دراسية محفوظة</div>
+          </div>
+          <div class="bg-[#090A14] p-4 rounded-2xl border border-[#252A4A] text-center">
+            <div class="text-2xl font-black text-[#10B981]">20 / 20</div>
+            <div class="text-xs text-[#A5B4FC] mt-0.5">دروس المنهج الكامل</div>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="bg-[#090A14] p-5 rounded-2xl border border-[#252A4A] space-y-3">
+          <h4 class="text-xs sm:text-sm font-bold text-white">إجراءات المطور والمدرب السريعة:</h4>
+          
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <button onclick="app.adminUnlockAllLessons()" class="p-3 rounded-xl bg-[#121426] hover:bg-[#191C36] text-[#10B981] border border-[#10B981]/30 font-bold text-xs flex items-center justify-center gap-2 transition active:scale-95">
+              <i class="fa-solid fa-unlock-keyhole"></i> فتح كافة الـ 20 درساً للمعاينة
+            </button>
+            <button onclick="app.adminResetAllData()" class="p-3 rounded-xl bg-[#121426] hover:bg-red-500/20 text-red-400 border border-red-500/30 font-bold text-xs flex items-center justify-center gap-2 transition active:scale-95">
+              <i class="fa-solid fa-rotate-left"></i> إعادة ضبط المصنع (Reset Defaults)
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-container"></div>
+
+  <!-- HIDDEN PRINTABLE CONTAINER -->
+  <div id="printable-certificate-area" class="hidden"></div>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-[#06070E] border-t border-[#252A4A] py-10 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        
+        <div class="flex items-center gap-3">
+          <img src="avatar.jpg" onerror="this.onerror=null; this.src='C:/Users/Z/.gemini/antigravity/brain/44b673b1-0afe-4951-a377-ac9ec0892cb3/.user_uploaded/media_1794995853554_80db019f.jpg';" 
+               alt="يوسف جميل" 
+               class="w-12 h-12 rounded-full object-cover object-top ring-2 ring-[#FF3366] shadow-md">
+          <div>
+            <div class="text-base font-black text-white">أكاديمية يوسف للموسيقى والأورج</div>
+            <div class="text-xs text-[#FF3366] font-bold">تصميم يوسف جميل 🌟</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-4 text-xs text-[#A5B4FC]">
+          <button onclick="app.navigate('home')" class="hover:text-[#FF3366] transition">الرئيسية</button>
+          <button onclick="app.navigate('curriculum')" class="hover:text-[#FF3366] transition">الـ 20 درساً</button>
+          <button onclick="app.navigate('classroom')" class="hover:text-[#FF3366] transition">قاعة العزف</button>
+          <button onclick="app.navigate('dashboard')" class="hover:text-[#FF3366] transition">لوحة الطالب</button>
+          <button onclick="app.navigate('certificate')" class="hover:text-[#FF3366] transition">الشهادة المعتمدة</button>
+          <button onclick="app.openAdminModal()" class="hover:text-[#FFB800] transition flex items-center gap-1"><i class="fa-solid fa-lock text-[10px]"></i> لوحة الإدارة</button>
+        </div>
+
+      </div>
+
+      <div class="border-t border-[#252A4A]/60 mt-6 pt-6 text-center text-xs text-[#A5B4FC]/70">
+        <p>© 2026 أكاديمية يوسف للموسيقى والأورج. جميع الحقوق محفوظة • صُمم بحب وشغف للموسيقى.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/audio.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
