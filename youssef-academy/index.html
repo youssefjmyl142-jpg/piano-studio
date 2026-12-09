@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Youssef Academy - Beginner Keyboard & Piano Learning Platform featuring a structured 20-lecture curriculum, interactive keyboard scales, post-lecture quizzes, and a printable Certificate of Completion.">
+  <title>Youssef Academy | Beginner Keyboard &amp; Piano Learning Platform</title>
+
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Main Stylesheet (lowercase path for case-sensitive hosts like GitHub Pages) -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- =====================================================================
+       GOOGLE ANALYTICS (GA4) TRACKING SLOT
+       To track page views, active users, devices, and countries:
+       1. Create a Google Analytics 4 property and copy your Measurement ID (G-XXXXXXXXXX).
+       2. Uncomment the script tags below and replace G-XXXXXXXXXX with your real ID.
+       ===================================================================== -->
+  <!--
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+  -->
+</head>
+<body>
+
+  <!-- ================= HEADER & NAVIGATION ================= -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#overview" class="brand-identity" aria-label="Youssef Academy Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l12-2v13"></path>
+            <circle cx="6" cy="18" r="3"></circle>
+            <circle cx="18" cy="16" r="3"></circle>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong class="brand-name">Youssef Academy</strong>
+          <small class="brand-tagline">Beginner Keyboard &amp; Piano Learning Platform</small>
+        </span>
+      </a>
+
+      <button type="button" class="nav-toggle" id="nav-toggle-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary Navigation">
+        <a href="#overview" class="nav-link active" data-section="overview">Overview</a>
+        <a href="#curriculum" class="nav-link" data-section="curriculum">Curriculum (20 Lectures)</a>
+        <a href="#register" class="nav-link" data-section="register">Certificate Registration</a>
+        <a href="#certificate" class="nav-link" data-section="certificate">My Certificate</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ================= SECTION 1: COURSE OVERVIEW & INTERACTIVE KEYBOARD ================= -->
+    <section id="overview" class="section overview-section">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <span class="eyebrow-badge">Structured 20-Lecture Mastery Track</span>
+            <h1 class="hero-title">
+              Learn Keyboard &amp; Piano from <span class="text-accent">Zero to Confident Playing</span>
+            </h1>
+            <p class="hero-description">
+              Designed by musician &amp; instructor <strong>Youssef Gamil</strong>, this beginner-friendly program walks you step by step through keyboard layout, note reading, scales progression, chords, and hands-together playing.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#curriculum" class="btn btn-primary">Explore 20 Lectures</a>
+              <a href="#register" class="btn btn-secondary">Register for Certificate</a>
+            </div>
+
+            <div class="hero-stats" aria-label="Course highlights">
+              <div class="stat-card">
+                <span class="stat-value">20</span>
+                <span class="stat-label">Structured Lectures</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-value">4</span>
+                <span class="stat-label">Progressive Levels</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-value">Live</span>
+                <span class="stat-label">Interactive Keys &amp; Scales</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-value">PDF</span>
+                <span class="stat-label">Printable Certificate</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="cover-card">
+              <img src="assets/keyboard-cover.jpg" alt="Modern electronic arranger keyboard workstation in studio lighting" class="cover-image">
+              <div class="cover-caption">
+                <span class="cover-pill">Youssef Academy</span>
+                <p>Hands-on keyboard fundamentals, musical scales, and chord progressions.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Organ / Keyboard & Scales Progression Widget -->
+        <div class="card interactive-piano-card" aria-labelledby="interactive-piano-heading">
+          <div class="piano-header">
+            <div>
+              <h2 id="interactive-piano-heading" class="card-title">Interactive Keyboard &amp; Musical Scales Progression</h2>
+              <p class="card-subtitle" id="scale-description">Click any key below (or use computer keys A–K) to hear real notes and visualize scale patterns.</p>
+            </div>
+            <div class="piano-controls">
+              <label for="scale-selector" class="sr-only">Select Musical Scale</label>
+              <select id="scale-selector" class="form-select scale-select">
+                <option value="c-major">C Major Scale (C D E F G A B C)</option>
+                <option value="g-major">G Major Scale (1 Sharp: F#)</option>
+                <option value="f-major">F Major Scale (1 Flat: Bb)</option>
+                <option value="a-minor">A Natural Minor Scale (Relative Minor)</option>
+                <option value="c-triad">C Major Triad Chord (C - E - G)</option>
+                <option value="hijaz-d">Oriental Hijaz Scale on D (D Eb F# G A Bb C D)</option>
+              </select>
+              <button type="button" id="play-scale-btn" class="btn btn-primary btn-sm">Play Scale</button>
+            </div>
+          </div>
+
+          <div class="keyboard-scroll">
+            <div class="keyboard-bed" id="interactive-keyboard" role="group" aria-label="Interactive virtual piano keyboard">
+              <!-- Keys generated cleanly via js/app.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SECTION 2: 20-LECTURE CURRICULUM & PROGRESS ================= -->
+    <section id="curriculum" class="section curriculum-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow-badge">4 Progressive Levels</span>
+            <h2 class="section-title">Curriculum (20 Lectures)</h2>
+            <p class="section-subtitle">
+              Track your learning journey below. Check off lectures as you complete them and pass the post-lecture checkpoint quiz before generating your certificate.
+            </p>
+          </div>
+          <div class="curriculum-actions">
+            <button type="button" id="toggle-all-lectures-btn" class="btn btn-secondary btn-sm">Mark All Completed</button>
+            <button type="button" id="reset-progress-btn" class="btn btn-ghost btn-sm">Reset Progress</button>
+          </div>
+        </div>
+
+        <!-- Progress Bar Panel -->
+        <div class="card progress-card">
+          <div class="progress-meta">
+            <div>
+              <strong class="progress-title">Course Completion Progress</strong>
+              <span class="progress-sub" id="curriculum-progress-text">0 of 20 lectures completed (0%)</span>
+            </div>
+            <span class="progress-badge" id="quiz-status-badge">Post-Course Quiz: Pending</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="curriculum-progress-track">
+            <div class="progress-fill" id="curriculum-progress-bar" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <!-- Level Filter Tabs -->
+        <div class="filter-bar" role="tablist" aria-label="Filter lectures by level">
+          <button type="button" class="filter-btn active" data-level="all">All 20 Lectures</button>
+          <button type="button" class="filter-btn" data-level="1">Level 1: Basics (1–5)</button>
+          <button type="button" class="filter-btn" data-level="2">Level 2: Technique &amp; Scales (6–10)</button>
+          <button type="button" class="filter-btn" data-level="3">Level 3: Chords &amp; Maqamat (11–15)</button>
+          <button type="button" class="filter-btn" data-level="4">Level 4: Arranger &amp; Songs (16–20)</button>
+        </div>
+
+        <!-- 20 Lectures Grid -->
+        <div class="lectures-grid" id="lectures-grid">
+          <!-- Rendered by js/app.js from js/curriculum.js -->
+        </div>
+
+        <!-- Interactive Post-Curriculum Assessment Quiz -->
+        <div class="card quiz-card" id="course-quiz-card">
+          <div class="quiz-header">
+            <div>
+              <span class="eyebrow-badge">Post-Lecture Checkpoint</span>
+              <h3 class="card-title">Quick Assessment Quiz (3 Questions)</h3>
+              <p class="card-subtitle">Verify your core keyboard, scale, and chord knowledge before claiming your certificate.</p>
+            </div>
+            <span class="quiz-score-pill" id="quiz-score-pill">Not Submitted</span>
+          </div>
+
+          <form id="course-quiz-form" class="quiz-questions" novalidate>
+            <!-- Quiz questions rendered via js/app.js -->
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SECTION 3: STUDENT REGISTRATION FORM ================= -->
+    <section id="register" class="section register-section">
+      <div class="container">
+        <div class="register-grid">
+          <div class="register-info">
+            <span class="eyebrow-badge">Personalized Credential</span>
+            <h2 class="section-title">Certificate Registration</h2>
+            <p class="section-subtitle">
+              Enter your details below exactly as you want them displayed on your Youssef Academy Certificate of Completion. Your data is saved locally in your browser so you never lose it on reload.
+            </p>
+
+            <div class="card info-checklist-card">
+              <h3 class="info-card-heading">Before You Generate Your Certificate</h3>
+              <ul class="checklist-list">
+                <li>
+                  <span class="check-dot" id="reg-status-lectures"></span>
+                  <span>Lectures completed: <strong id="reg-lectures-count">0 / 20</strong></span>
+                </li>
+                <li>
+                  <span class="check-dot" id="reg-status-quiz"></span>
+                  <span>Checkpoint quiz status: <strong id="reg-quiz-status">Pending</strong></span>
+                </li>
+                <li>
+                  <span class="check-dot active"></span>
+                  <span>Need a quick look? Enable <strong>Preview Mode</strong> below to inspect your certificate anytime.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card form-card">
+            <form id="certificate-registration-form" novalidate>
+              <div class="form-group">
+                <label for="student-full-name" class="form-label">Full Name <span class="required">*</span></label>
+                <input type="text" id="student-full-name" name="fullName" class="form-input" placeholder="e.g., Youssef Gamil" autocomplete="name" required>
+                <small class="form-hint" id="formatted-name-preview">Certificate display: —</small>
+                <small class="form-error" id="full-name-error" aria-live="polite"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="student-email" class="form-label">Email Address <span class="required">*</span></label>
+                <input type="email" id="student-email" name="email" class="form-input" placeholder="e.g., student@example.com" autocomplete="email" required>
+                <small class="form-error" id="email-error" aria-live="polite"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="student-track" class="form-label">Selected Track / Level <span class="optional">(Optional)</span></label>
+                <select id="student-track" name="track" class="form-select">
+                  <option value="Beginner Keyboard & Piano – 20 Lectures">Beginner Keyboard &amp; Piano – 20 Lectures</option>
+                  <option value="Scales, Chords & Harmony Foundation">Scales, Chords &amp; Harmony Foundation</option>
+                  <option value="Oriental Maqamat & Arranger Keyboard">Oriental Maqamat &amp; Arranger Keyboard</option>
+                  <option value="Complete Practical Organ Mastery">Complete Practical Organ Mastery</option>
+                </select>
+              </div>
+
+              <div class="checkbox-stack">
+                <label class="checkbox-row">
+                  <input type="checkbox" id="course-completed-checkbox" name="courseCompleted">
+                  <span>I confirm that I have completed the course lectures and post-lecture quiz.</span>
+                </label>
+
+                <label class="checkbox-row preview-row">
+                  <input type="checkbox" id="preview-mode-checkbox" name="previewMode">
+                  <span>Allow Certificate Preview Mode <small>(displays a preview note until completion is confirmed)</small></span>
+                </label>
+              </div>
+
+              <div class="form-feedback" id="registration-feedback" role="status" aria-live="polite"></div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-full">Save &amp; Generate Certificate</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SECTION 4: PRINTABLE CERTIFICATE OF COMPLETION ================= -->
+    <section id="certificate" class="section certificate-section">
+      <div class="container">
+        <div class="section-header certificate-controls-header">
+          <div>
+            <span class="eyebrow-badge">Official Credential</span>
+            <h2 class="section-title">My Certificate of Completion</h2>
+            <p class="section-subtitle">Print or save your certificate as a clean PDF using your browser's Print dialog.</p>
+          </div>
+
+          <div class="certificate-toolbar">
+            <button type="button" id="edit-registration-btn" class="btn btn-secondary btn-sm">Edit Registration Details</button>
+            <button type="button" id="print-certificate-btn" class="btn btn-primary btn-sm">Print / Save as PDF</button>
+          </div>
+        </div>
+
+        <!-- Placeholder state shown before registration -->
+        <div class="card certificate-empty-state" id="certificate-empty-state">
+          <h3>No Certificate Generated Yet</h3>
+          <p>Complete the registration form above (either with course completion confirmed or in Preview Mode) to render your personalized certificate.</p>
+          <a href="#register" class="btn btn-primary">Go to Registration</a>
+        </div>
+
+        <!-- Printable Certificate Frame -->
+        <div class="certificate-wrapper hidden" id="certificate-wrapper">
+          <div class="preview-mode-banner hidden" id="certificate-preview-banner">
+            <strong>Preview Mode Active:</strong> Confirm completion of the 20 lectures &amp; quiz in the registration form to mark this certificate as officially verified.
+          </div>
+
+          <article class="certificate-frame" id="printable-certificate" aria-label="Certificate of Completion">
+            <div class="certificate-inner-border">
+              <div class="certificate-top">
+                <div class="cert-brand">
+                  <span class="cert-academy-label">YOUSSEF ACADEMY</span>
+                  <span class="cert-academy-sub">Beginner Keyboard &amp; Piano Learning Platform</span>
+                </div>
+                <div class="cert-seal" aria-hidden="true">
+                  <span>YA</span>
+                  <small>2026</small>
+                </div>
+                <div class="cert-meta">
+                  <div>Certificate ID: <strong id="cert-code">YA-2026-0000</strong></div>
+                  <div>Issued: <strong id="cert-issue-date">—</strong></div>
+                </div>
+              </div>
+
+              <div class="certificate-body">
+                <p class="cert-heading">CERTIFICATE OF COMPLETION</p>
+                <p class="cert-presented-to">This certificate is proudly presented to</p>
+                <h3 class="cert-recipient-name" id="cert-full-name">Student Full Name</h3>
+                <p class="cert-recipient-email" id="cert-email">student@example.com</p>
+                <p class="cert-statement">
+                  for successfully completing the <strong id="cert-course-title">Beginner Keyboard &amp; Piano Course (20 Lectures)</strong>, demonstrating practical mastery of keyboard fundamentals, musical scales, chords, and song performance.
+                </p>
+                <p class="cert-track-line" id="cert-track-line">Track: Beginner Keyboard &amp; Piano – 20 Lectures</p>
+              </div>
+
+              <div class="certificate-bottom">
+                <div class="cert-signature-block">
+                  <span class="cert-signature-script">Youssef Gamil</span>
+                  <div class="cert-signature-line"></div>
+                  <span class="cert-signature-role">Youssef Gamil — Instructor &amp; Founder</span>
+                </div>
+
+                <div class="cert-status-block">
+                  <span class="cert-verified-pill" id="cert-status-pill">Verified Completion</span>
+                </div>
+
+                <div class="cert-signature-block">
+                  <span class="cert-signature-script">Youssef Academy</span>
+                  <div class="cert-signature-line"></div>
+                  <span class="cert-signature-role">Music Education Division</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="footer-brand">Youssef Academy</strong>
+        <p class="footer-copy">Beginner Keyboard &amp; Piano Learning Platform • Built by Youssef Gamil</p>
+      </div>
+      <div class="footer-links">
+        <a href="#overview">Overview</a>
+        <a href="#curriculum">Curriculum</a>
+        <a href="#register">Registration</a>
+        <a href="#certificate">Certificate</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Vanilla JavaScript Modules (lowercase filenames for GitHub Pages) -->
+  <script src="js/curriculum.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

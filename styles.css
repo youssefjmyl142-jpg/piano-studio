@@ -366,12 +366,13 @@ body {
     visibility: visible;
   }
   #printable-certificate-area {
+    display: block !important;
     position: absolute;
     left: 0;
     top: 0;
     width: 100%;
-    background: #090A14 !important;
-    padding: 20px;
+    background: #FFFFFF !important;
+    padding: 12px;
   }
 }
 

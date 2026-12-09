@@ -110,6 +110,9 @@
           <button onclick="app.navigate('curriculum')" id="nav-curriculum" class="nav-link px-4 py-2 rounded-xl text-sm font-semibold transition-all text-[#A5B4FC] hover:text-white hover:bg-[#191C36]">
             <i class="fa-solid fa-layer-group ml-1.5 text-[#7C3AED]"></i> منهج الـ 20 درس
           </button>
+          <button onclick="app.navigate('org-course')" id="nav-org-course" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold transition-all text-[#A5B4FC] hover:text-white hover:bg-[#191C36]">
+            <i class="fa-solid fa-music ml-1.5 text-[#FF3366]"></i> كورس الأورج الشامل
+          </button>
           <button onclick="app.navigate('classroom')" id="nav-classroom" class="nav-link px-4 py-2 rounded-xl text-sm font-semibold transition-all text-[#A5B4FC] hover:text-white hover:bg-[#191C36]">
             <i class="fa-solid fa-chalkboard-user ml-1.5 text-[#FFB800]"></i> قاعة العزف
           </button>
@@ -204,6 +207,9 @@
       </button>
       <button onclick="app.navigate('curriculum')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-[#A5B4FC] hover:text-white hover:bg-[#121426] font-semibold text-sm">
         <i class="fa-solid fa-layer-group text-[#7C3AED] w-5"></i> منهج الـ 20 درس
+      </button>
+      <button onclick="app.navigate('org-course')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-[#A5B4FC] hover:text-white hover:bg-[#121426] font-semibold text-sm">
+        <i class="fa-solid fa-music text-[#FF3366] w-5"></i> كورس الأورج الشامل (يوسف جميل)
       </button>
       <button onclick="app.navigate('classroom')" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-[#A5B4FC] hover:text-white hover:bg-[#121426] font-semibold text-sm">
         <i class="fa-solid fa-chalkboard-user text-[#FFB800] w-5"></i> قاعة العزف التفاعلية
@@ -954,6 +960,13 @@
       </div>
     </section>
 
+    <!-- ================= VIEW 6: INDEPENDENT ORG COURSE SECTION (الموسيقار يوسف جميل) ================= -->
+    <section id="view-org-course" class="view-panel hidden transition-opacity duration-300">
+      <div id="org-course-root" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+        <!-- Rendered dynamically by js/org-course-app.js -->
+      </div>
+    </section>
+
   </main>
 
   <!-- ================= ACTIVATION MODAL ================= -->
@@ -1354,6 +1367,7 @@
         <div class="flex flex-wrap items-center justify-center gap-4 text-xs text-[#A5B4FC]">
           <button onclick="app.navigate('home')" class="hover:text-[#FF3366] transition">الرئيسية</button>
           <button onclick="app.navigate('curriculum')" class="hover:text-[#FF3366] transition">الـ 20 درساً</button>
+          <button onclick="app.navigate('org-course')" class="hover:text-[#FF3366] transition">كورس الأورج (يوسف جميل)</button>
           <button onclick="app.navigate('classroom')" class="hover:text-[#FF3366] transition">قاعة العزف</button>
           <button onclick="app.navigate('dashboard')" class="hover:text-[#FF3366] transition">لوحة الطالب</button>
           <button onclick="app.navigate('certificate')" class="hover:text-[#FF3366] transition">الشهادة المعتمدة</button>
@@ -1373,5 +1387,10 @@
   <script src="js/data.js"></script>
   <script src="js/store.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/org-media-db.js"></script>
+  <script src="js/org-notation.js"></script>
+  <script src="js/org-course-data.js"></script>
+  <script src="js/org-course-store.js"></script>
+  <script src="js/org-course-app.js"></script>
 </body>
 </html>

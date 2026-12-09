@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="100%" height="100%">
+  <defs>
+    <!-- Background Radial Gradient -->
+    <radialGradient id="bgGlow" cx="50%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#1E1638"/>
+      <stop offset="60%" stop-color="#121426"/>
+      <stop offset="100%" stop-color="#090A14"/>
+    </radialGradient>
+
+    <!-- Outer Ring Gradient -->
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF3366"/>
+      <stop offset="50%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#FFB800"/>
+    </linearGradient>
+
+    <!-- Key Highlight Magenta -->
+    <linearGradient id="keyGlowPink" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFA0B8"/>
+      <stop offset="100%" stop-color="#FF3366"/>
+    </linearGradient>
+
+    <!-- Key Highlight Amber -->
+    <linearGradient id="keyGlowGold" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFE082"/>
+      <stop offset="100%" stop-color="#FFB800"/>
+    </linearGradient>
+
+    <!-- White Key Gradient -->
+    <linearGradient id="whiteKeyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="85%" stop-color="#E2E8F0"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+
+    <!-- Black Key Gradient -->
+    <linearGradient id="blackKeyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2D3154"/>
+      <stop offset="100%" stop-color="#090A14"/>
+    </linearGradient>
+
+    <!-- Subtle Drop Shadow -->
+    <filter id="glowFilter" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Circular Outer Glow Base -->
+  <circle cx="60" cy="60" r="58" fill="url(#bgGlow)"/>
+  
+  <!-- Outer Decorative Ring -->
+  <circle cx="60" cy="60" r="56" fill="none" stroke="url(#ringGrad)" stroke-width="2.5" opacity="0.9" filter="url(#glowFilter)"/>
+  <circle cx="60" cy="60" r="53" fill="none" stroke="#252A4A" stroke-width="1" opacity="0.6"/>
+
+  <!-- Stylized Treble Clef & Musical Waves in Center -->
+  <path d="M60 22 C64 22 67 24 67 28 C67 33 63 36 60 40 C57 44 54 48 54 53 C54 59 58 63 64 63 C69 63 73 59 73 54 C73 49 69 46 65 46 C62 46 60 48 60 51 C60 53 61 54 62 54" 
+        fill="none" stroke="url(#keyGlowGold)" stroke-width="3" stroke-linecap="round" filter="url(#glowFilter)"/>
+  <path d="M60 22 L60 76 C60 81 57 84 53 84 C48 84 45 80 45 76 C45 71 49 68 53 68 C55 68 57 69 58 70" 
+        fill="none" stroke="url(#keyGlowGold)" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Glowing Soundwaves / Music Ribbon -->
+  <path d="M26 50 C36 38 48 42 60 36 C72 30 84 34 94 48" 
+        fill="none" stroke="url(#ringGrad)" stroke-width="2.5" stroke-linecap="round" opacity="0.85"/>
+  <path d="M24 62 C34 52 48 56 60 50 C72 44 86 50 96 60" 
+        fill="none" stroke="#7C3AED" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+
+  <!-- Piano Keyboard Bed (Lower arc/deck) -->
+  <g transform="translate(18, 70)">
+    <!-- White Keys Base -->
+    <rect x="0" y="0" width="84" height="32" rx="6" fill="#090A14" stroke="#252A4A" stroke-width="1.5"/>
+    
+    <!-- White Keys (7 keys) -->
+    <rect x="2" y="2" width="10.5" height="28" rx="2" fill="url(#whiteKeyGrad)"/>
+    <rect x="14" y="2" width="10.5" height="28" rx="2" fill="url(#keyGlowPink)" filter="url(#glowFilter)"/>
+    <rect x="26" y="2" width="10.5" height="28" rx="2" fill="url(#whiteKeyGrad)"/>
+    <rect x="38" y="2" width="10.5" height="28" rx="2" fill="url(#whiteKeyGrad)"/>
+    <rect x="50" y="2" width="10.5" height="28" rx="2" fill="url(#keyGlowGold)" filter="url(#glowFilter)"/>
+    <rect x="62" y="2" width="10.5" height="28" rx="2" fill="url(#whiteKeyGrad)"/>
+    <rect x="74" y="2" width="8" height="28" rx="2" fill="url(#whiteKeyGrad)"/>
+
+    <!-- Black Keys (5 keys) -->
+    <rect x="9" y="2" width="6.5" height="17" rx="1.5" fill="url(#blackKeyGrad)" stroke="#191C36" stroke-width="0.5"/>
+    <rect x="21" y="2" width="6.5" height="17" rx="1.5" fill="url(#blackKeyGrad)" stroke="#191C36" stroke-width="0.5"/>
+    <rect x="45" y="2" width="6.5" height="17" rx="1.5" fill="url(#blackKeyGrad)" stroke="#191C36" stroke-width="0.5"/>
+    <rect x="57" y="2" width="6.5" height="17" rx="1.5" fill="url(#blackKeyGrad)" stroke="#191C36" stroke-width="0.5"/>
+    <rect x="69" y="2" width="6.5" height="17" rx="1.5" fill="url(#blackKeyGrad)" stroke="#191C36" stroke-width="0.5"/>
+  </g>
+
+  <!-- Sparkle Stars -->
+  <path d="M92 26 L94 30 L98 32 L94 34 L92 38 L90 34 L86 32 L90 30 Z" fill="#FFB800" opacity="0.9"/>
+  <path d="M28 32 L29.5 35 L32.5 36.5 L29.5 38 L28 41 L26.5 38 L23.5 36.5 L26.5 35 Z" fill="#FF3366" opacity="0.8"/>
+  <circle cx="86" cy="46" r="2" fill="#FFA0B8"/>
+</svg>
